@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import "./index.css";
 import "./theme.css";
 
@@ -8,7 +8,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import StickyHireMe from "@/components/StickyHireMe";
-import CaseStudyModal from "@/components/CaseStudyModal"; // single modal now
+const CaseStudyModal = lazy(() => import("@/components/CaseStudyModal"));
 
 import useLocalStorage from "@/hooks/useLocalStorage";
 import useActiveSection from "@/hooks/useActiveSection";
@@ -104,15 +104,18 @@ export default function App() {
           icon={<Search className="h-6 w-6" />}
           title="Projects_"
         >
-          {/* 🔑 Pass the setter directly; it will receive "hit" | "chatbots" | "hotlist" */}
           <Projects onOpenCaseStudy={setOpenCaseStudy} />
         </Section>
 
         {/* 🔍 Single unified case study modal */}
-        <CaseStudyModal
-          open={openCaseStudy}
-          onClose={() => setOpenCaseStudy(null)}
-        />
+        {openCaseStudy && (
+          <Suspense fallback={null}>
+            <CaseStudyModal
+              open={openCaseStudy}
+              onClose={() => setOpenCaseStudy(null)}
+            />
+          </Suspense>
+        )}
 
         {/* Writing */}
         <Section

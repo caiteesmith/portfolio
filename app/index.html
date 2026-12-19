@@ -40,6 +40,13 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Static copy so Netlify Forms detects the React contact form at deploy time -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
     <script type="module" src="/src/main.jsx"></script>
 
     <!-- Default Statcounter code for Portfolio Website https://caiteesmith.com/ -->

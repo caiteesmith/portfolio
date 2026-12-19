@@ -29,6 +29,8 @@ export default function CaseStudyModal({ open, onClose }) {
 
   const titleMap = {
     polb: "Online Banking Enrollment Platform",
+    dossier: "Dossier Studio Management & CRM",
+    jobspawn: "JobSpawn",
     hit: "VITALDash & HIT Microservices",
     chatbots: "AI/ML Chatbot Containerization",
     hotlist: "Hotlist Verification Services",
@@ -621,6 +623,179 @@ export default function CaseStudyModal({ open, onClose }) {
             <p className="mt-4 text-[12px] opacity-70">
               *Simplified view. Decision rules, data fields, and integration details omitted for confidentiality.
             </p>
+          </>
+        )}
+
+        {/* ===================== DOSSIER CASE STUDY ===================== */}
+        {open === "dossier" && (
+          <>
+            <p className="mt-3 text-sm opacity-90">
+              <strong>Case Study</strong> <span className="opacity-70">(in progress)</span>
+              <br />
+              I've run a wedding photography business for years, and no tool covered the whole
+              workflow. Dubsado handles contracts but has no day-of tooling, HoneyBook is polished
+              but generic, and Táve is photographer-specific but dated. The most important document
+              at a wedding isn't the contract: it's the one-page sheet with the timeline, vendor
+              contacts, and shot list you hand your second shooter at 8am. Dossier is built around that.
+            </p>
+
+            <div className="mt-5 rounded-xl p-4 ring-1 ring-black/5 dark:ring-white/10 bg-white/90 dark:bg-zinc-900/60">
+              <p className="text-xs mb-2 font-medium opacity-70">Architecture Overview</p>
+              <svg viewBox="0 0 1080 300" className="w-full max-w-5xl mx-auto" role="img" aria-label="Dossier architecture: a React app on Netlify signs in with Supabase Auth and calls an ASP.NET Core API on Railway with a bearer token. The API uses EF Core against Supabase PostgreSQL with row-level security, and calls Anthropic for blog post drafts.">
+                <defs>
+                  <linearGradient id="ds1" x1="0" x2="1">
+                    <stop offset="0%" stopColor="#f69fae" />
+                    <stop offset="100%" stopColor="#9fa7ff" />
+                  </linearGradient>
+                </defs>
+                {[
+                  ["React SPA", "Vite · TypeScript", "TanStack Query · dnd-kit", 30, 110, "Netlify"],
+                  ["ASP.NET Core API", ".NET 10 · EF Core", "JWT validation", 400, 110, "Railway"],
+                  ["PostgreSQL", "Row-level security", "Per-photographer data", 770, 110, "Supabase"],
+                ].map(([t, a, b, x, y, host]) => (
+                  <g key={t}>
+                    <rect x={x} y={y} width="280" height="90" rx="12" fill="url(#ds1)" opacity=".28" />
+                    <text x={x + 140} y={y + 32} textAnchor="middle" className="fill-current text-[14px] font-medium">{t}</text>
+                    <text x={x + 140} y={y + 52} textAnchor="middle" className="fill-current text-[12px] opacity-75">{a}</text>
+                    <text x={x + 140} y={y + 70} textAnchor="middle" className="fill-current text-[11px] opacity-60">{b}</text>
+                    <text x={x + 140} y={y + 112} textAnchor="middle" className="fill-current text-[11px] opacity-60">hosted on {host}</text>
+                  </g>
+                ))}
+                <rect x="30" y="10" width="280" height="56" rx="12" fill="url(#ds1)" opacity=".16" stroke="currentColor" strokeOpacity=".25" />
+                <text x="170" y="34" textAnchor="middle" className="fill-current text-[13px] font-medium">Supabase Auth</text>
+                <text x="170" y="52" textAnchor="middle" className="fill-current text-[11px] opacity-75">Issues the JWT</text>
+                <rect x="400" y="10" width="280" height="56" rx="12" fill="url(#ds1)" opacity=".16" stroke="currentColor" strokeOpacity=".25" />
+                <text x="540" y="34" textAnchor="middle" className="fill-current text-[13px] font-medium">Anthropic API</text>
+                <text x="540" y="52" textAnchor="middle" className="fill-current text-[11px] opacity-75">Blog post drafts per booking</text>
+                <g stroke="currentColor" strokeWidth="2">
+                  <line x1="310" y1="155" x2="400" y2="155" />
+                  <line x1="680" y1="155" x2="770" y2="155" />
+                  <line x1="170" y1="66" x2="170" y2="110" strokeOpacity=".6" />
+                  <line x1="540" y1="66" x2="540" y2="110" strokeOpacity=".6" />
+                </g>
+                <text x="355" y="145" textAnchor="middle" className="fill-current text-[10px] opacity-70">Bearer JWT</text>
+              </svg>
+            </div>
+
+            <div className="mt-5 grid md:grid-cols-2 gap-4 text-sm">
+              <div>
+                <p className="font-semibold">Key decisions</p>
+                <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <li>Supabase Auth issues the JWT and ASP.NET Core validates it, so the API stays typed C# end to end without writing auth from scratch</li>
+                  <li>Row-level security in Postgres as a second line of defense: a photographer can only ever see their own data, even if the API has a bug</li>
+                  <li>TanStack Query for server state, giving clean loading and error states and optimistic updates</li>
+                  <li>dnd-kit for the leads kanban and the drag-and-drop shot list builder</li>
+                  <li>A four-page day-of sheet exported as a PDF right in the browser</li>
+                  <li>Golden hour times from an NOAA solar algorithm using the venue's coordinates and date</li>
+                </ul>
+              </div>
+              <div>
+                <p className="font-semibold">What it does</p>
+                <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <li>Lead pipeline from first inquiry to booking, converted in one click</li>
+                  <li>Booking hub with countdown, milestones, and auto-generated tasks</li>
+                  <li>Contracts with variable tokens and signature capture, plus invoices</li>
+                  <li>Client portal with a questionnaire that feeds the day-of sheet</li>
+                  <li>Timeline builder, shot list, and vendor sheet</li>
+                </ul>
+                <p className="font-semibold mt-4">Before launch</p>
+                <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <li>Multi-tenant architecture</li>
+                  <li>Stripe billing</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[
+                "React", "Vite", "TypeScript", "TanStack Query", "dnd-kit", "Tailwind CSS",
+                "ASP.NET Core", ".NET 10", "C#", "EF Core", "PostgreSQL", "Supabase", "Row-Level Security",
+                "Netlify", "Railway", "Anthropic",
+              ].map((t) => (
+                <span key={t} className="text-xs px-2 py-1 rounded-full bg-black/4 dark:bg-white/8 ring-1 ring-black/5 dark:ring-white/10">{t}</span>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* ===================== JOBSPAWN CASE STUDY ===================== */}
+        {open === "jobspawn" && (
+          <>
+            <p className="mt-3 text-sm opacity-90">
+              <strong>Case Study</strong>
+              <br />
+              JobSpawn started as a Python/Streamlit app I built to track my own job search. I rebuilt
+              it from the ground up in Angular to get the interactions a real app needs: drag-and-drop,
+              keyboard shortcuts, and instant feedback. It also gave me a serious Angular project of my
+              own. The goal is a plain-language answer to "how is my search actually going?", not just a list.
+            </p>
+
+            <div className="mt-5 rounded-xl p-4 ring-1 ring-black/5 dark:ring-white/10 bg-white/90 dark:bg-zinc-900/60">
+              <p className="text-xs mb-2 font-medium opacity-70">Architecture Overview</p>
+              <svg viewBox="0 0 1080 230" className="w-full max-w-5xl mx-auto" role="img" aria-label="JobSpawn architecture: an Angular app on Netlify talks directly to Supabase Auth, PostgreSQL with row-level security, and Storage. There is no custom server.">
+                <defs>
+                  <linearGradient id="js1" x1="0" x2="1">
+                    <stop offset="0%" stopColor="#f69fae" />
+                    <stop offset="100%" stopColor="#9fa7ff" />
+                  </linearGradient>
+                </defs>
+                <rect x="30" y="60" width="330" height="110" rx="12" fill="url(#js1)" opacity=".28" />
+                <text x="195" y="96" textAnchor="middle" className="fill-current text-[14px] font-medium">Angular 22 SPA</text>
+                <text x="195" y="118" textAnchor="middle" className="fill-current text-[12px] opacity-75">Standalone components · Signals · Zoneless</text>
+                <text x="195" y="138" textAnchor="middle" className="fill-current text-[11px] opacity-60">Analytics computed client-side</text>
+                <text x="195" y="192" textAnchor="middle" className="fill-current text-[11px] opacity-60">hosted on Netlify</text>
+
+                <rect x="470" y="20" width="580" height="190" rx="18" fill="none" stroke="currentColor" strokeOpacity=".35" strokeDasharray="7 5" />
+                <text x="760" y="44" textAnchor="middle" className="fill-current text-[12px] font-medium">Supabase (no custom server)</text>
+                {[
+                  ["Auth", "Accounts · sessions", 490],
+                  ["PostgreSQL", "Row-level security", 680],
+                  ["Storage", "Private screenshots", 870],
+                ].map(([t, s, x]) => (
+                  <g key={t}>
+                    <rect x={x} y="70" width="165" height="90" rx="10" fill="url(#js1)" opacity=".22" />
+                    <text x={x + 82} y="108" textAnchor="middle" className="fill-current text-[13px] font-medium">{t}</text>
+                    <text x={x + 82} y="128" textAnchor="middle" className="fill-current text-[11px] opacity-75">{s}</text>
+                  </g>
+                ))}
+                <line x1="360" y1="115" x2="470" y2="115" stroke="currentColor" strokeWidth="2" />
+                <text x="415" y="105" textAnchor="middle" className="fill-current text-[10px] opacity-70">supabase-js</text>
+              </svg>
+            </div>
+
+            <div className="mt-5 grid md:grid-cols-2 gap-4 text-sm">
+              <div>
+                <p className="font-semibold">Key decisions</p>
+                <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <li>No custom backend: Supabase Auth plus row-level security keeps each user's data private, so there's no server to run or secure</li>
+                  <li>Angular signals and zoneless change detection for simple, predictable state</li>
+                  <li>Charts hand-built in HTML and CSS instead of pulling in a charting library</li>
+                  <li>Auto-ghosting is computed at display time, so stale applications show as Ghosted without changing the stored status</li>
+                  <li>Signed-out visitors get a read-only demo, so anyone can try it without an account</li>
+                  <li>Unit tests with Vitest around the analytics and insight logic</li>
+                </ul>
+              </div>
+              <div>
+                <p className="font-semibold">What it does</p>
+                <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <li>Board, list, and overview views of every application</li>
+                  <li>Press N to add an application; only title and company are required</li>
+                  <li>Paste a job link and the company fills in for Greenhouse, Lever, Ashby, Workday, and more</li>
+                  <li>Reply, interview, and offer rates, plus reply rate by location type, role, and salary band</li>
+                  <li>Needs-attention queue for overdue follow-ups and stale interviews</li>
+                  <li>Commute tracking for hybrid and onsite roles, CSV export, light and dark themes</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[
+                "Angular 22", "TypeScript", "Signals", "Zoneless", "Supabase", "PostgreSQL",
+                "Row-Level Security", "Supabase Storage", "Vitest", "Netlify",
+              ].map((t) => (
+                <span key={t} className="text-xs px-2 py-1 rounded-full bg-black/4 dark:bg-white/8 ring-1 ring-black/5 dark:ring-white/10">{t}</span>
+              ))}
+            </div>
           </>
         )}
 

@@ -9,44 +9,52 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/Card";
-import { Github, ExternalLink } from "lucide-react";
+import { Github, ExternalLink, BookOpenText } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 
+const FILTERS = ["All", "Full-Stack", "Backend & Cloud", "Frontend", "Python & Data", "Mobile"];
+
+// Projects with a case study in CaseStudyModal
+const CASE_STUDY_IDS = new Set(["polb", "dossier", "mire", "hotlist", "hit", "jobspawn", "chatbots"]);
+
 export default function Projects({ onOpenCaseStudy }) {
-  const [selectedTags, setSelectedTags] = useState([]);
+  const [filter, setFilter] = useState("All");
 
-  const allTags = useMemo(
-    () => Array.from(new Set(PROJECTS.flatMap((p) => p.tags))).sort(),
-    []
+  const counts = useMemo(() => {
+    const c = { All: PROJECTS.length };
+    for (const f of FILTERS.slice(1)) c[f] = PROJECTS.filter((p) => p.categories?.includes(f)).length;
+    return c;
+  }, []);
+
+  const filtered = useMemo(
+    () => (filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.categories?.includes(filter))),
+    [filter]
   );
-
-  const filtered = useMemo(() => {
-    return PROJECTS.filter((p) =>
-      selectedTags.length
-        ? selectedTags.every((t) => p.tags.includes(t))
-        : true
-    );
-  }, [selectedTags]);
 
   return (
     <>
-      <div className="flex flex-col md:flex-row md:items-center gap-3 mb-6">
-        <div className="flex flex-wrap gap-2">
-          {allTags.map((t) => (
-            <Badge
-              key={t}
-              variant={selectedTags.includes(t) ? "default" : "secondary"}
-              className="cursor-pointer"
-              onClick={() =>
-                setSelectedTags((cur) =>
-                  cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]
-                )
-              }
+      <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter projects">
+        {FILTERS.filter((f) => counts[f] > 0).map((f) => {
+          const active = filter === f;
+          return (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setFilter(f)}
+              className={[
+                "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                "ring-1 ring-gray-200 dark:ring-white/10",
+                active
+                  ? "btn-cta bg-[color:var(--cta-pink)] shadow-sm ring-transparent"
+                  : "bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-gray-800/70 dark:text-gray-200 dark:hover:bg-gray-700/70",
+              ].join(" ")}
             >
-              {t}
-            </Badge>
-          ))}
-        </div>
+              {f}
+              <span className={active ? "opacity-70" : "opacity-50"}>{counts[f]}</span>
+            </button>
+          );
+        })}
       </div>
 
       <motion.div layout className="grid md:grid-cols-2 gap-6">
@@ -79,6 +87,8 @@ export default function Projects({ onOpenCaseStudy }) {
                     <img
                       src={p.img}
                       alt={`Screenshot of ${p.title}`}
+                      loading="lazy"
+                      decoding="async"
                       className="rounded-lg w-full aspect-video object-cover mb-3"
                     />
                   ) : (
@@ -134,25 +144,18 @@ export default function Projects({ onOpenCaseStudy }) {
                     </Button>
                   )}
 
-                  {!p.href &&
-                    !p.code &&
-                    (p.id === "polb" || p.id === "hit" || p.id === "chatbots" || p.id === "hotlist" || p.id === "mire") && (
-                      <Button size="sm" onClick={() => onOpenCaseStudy?.(p.id)}>
-                        Case study
-                      </Button>
-                    )}
+                  {CASE_STUDY_IDS.has(p.id) && (
+                    <Button size="sm" onClick={() => onOpenCaseStudy?.(p.id)}>
+                      <BookOpenText className="h-4 w-4 mr-1" />
+                      Case study
+                    </Button>
+                  )}
                 </CardFooter>
               </Card>
             </motion.div>
           ))}
         </AnimatePresence>
       </motion.div>
-
-      {!filtered.length && (
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-6">
-          No matches. Try different tags or search text.
-        </p>
-      )}
     </>
   );
 }

@@ -1,6 +1,7 @@
 export const PROJECTS = [
   {
     id: "polb",
+    categories: ["Full-Stack", "Backend & Cloud"],
     title: "Online Banking Enrollment Platform",
     org: "Valley Bank",
     wip: true,
@@ -38,6 +39,7 @@ export const PROJECTS = [
   },
   {
     id: "dossier",
+    categories: ["Full-Stack", "Frontend", "Backend & Cloud"],
     title: "Dossier Studio Management & CRM",
     org: "Caitee Smith Photography",
     wip: true,
@@ -79,6 +81,7 @@ export const PROJECTS = [
   },
   {
     id: "mire",
+    categories: ["Full-Stack", "Backend & Cloud"],
     title: "MIRE Report Viewer",
     org: "Valley Bank",
     summary:
@@ -121,6 +124,7 @@ export const PROJECTS = [
   },
   {
     id: "hotlist",
+    categories: ["Backend & Cloud"],
     title: "Hotlist Verification Services",
     org: "Valley Bank",
     summary:
@@ -155,6 +159,7 @@ export const PROJECTS = [
   },
   {
     id: "hit",
+    categories: ["Backend & Cloud"],
     title: "VITALDash & HIT Microservices",
     org: "Valley Bank",
     summary:
@@ -194,6 +199,7 @@ export const PROJECTS = [
   },
   {
     id: "jobspawn",
+    categories: ["Frontend", "Full-Stack"],
     title: "JobSpawn",
     org: "Personal Project",
     summary:
@@ -227,6 +233,7 @@ export const PROJECTS = [
   },
   {
     id: "chatbots",
+    categories: ["Backend & Cloud", "Python & Data"],
     title: "AI/ML Chatbot Containerization",
     org: "Valley Bank",
     summary:
@@ -276,6 +283,7 @@ export const PROJECTS = [
   // },
   {
     id: "pet",
+    categories: ["Python & Data"],
     title: "Pet Adoption Prediction Dashboard",
     org: "Western Governors University",
     summary:
@@ -305,6 +313,7 @@ export const PROJECTS = [
   },
   {
     id: "financial-breakdown",
+    categories: ["Python & Data"],
     title: "The Financial Breakdown",
     org: "Personal Project",
     summary:
@@ -335,6 +344,7 @@ export const PROJECTS = [
   },
   {
     id: "photo-ops-suite",
+    categories: ["Python & Data"],
     title: "Photo Ops Suite",
     org: "Caitee Smith Photography",
     summary:
@@ -363,6 +373,7 @@ export const PROJECTS = [
   },
   {
     id: "portfolio",
+    categories: ["Frontend"],
     title: "Personal Portfolio",
     org: "Personal",
     summary:
@@ -397,12 +408,13 @@ export const PROJECTS = [
   },
   {
     id: "thorlabs",
+    categories: ["Mobile"],
     title: "Thorlabs Toolkit",
     org: "Thorlabs",
     summary:
       "Optical calculator iOS and Android app revamp with improved UI and modules.",
     href: "https://apps.apple.com/us/app/thorlabs-toolkit/id6475776756",
-    code: "https://github.com/caiteesmith/ThorlabsToolkit-iOS",
+    // code: "https://github.com/caiteesmith/ThorlabsToolkit-iOS",
     tags: [
       "Swift",
       "Java",
