@@ -23,16 +23,16 @@ export default function MotionBackground({ dark }) {
   }, [mx, my]);
 
   const { scrollY } = useScroll();
-  const makeParallax = (depth = 1) => {
+  const useParallax = (depth = 1) => {
     const range = (dark ? 40 : 60) / depth; // px
     const px = useTransform(mx, [0, 1], [ range, -range ]);
     const py = useTransform(my, [0, 1], [ range, -range ]);
     const sy = useTransform(scrollY, [0, 1200], [0, -40 / depth]);
     return { x: useTransform([px, sy], ([a,b]) => a + b), y: py };
   };
-  const p1 = makeParallax(0.7);
-  const p2 = makeParallax(1.2);
-  const p3 = makeParallax(1.8);
+  const p1 = useParallax(0.7);
+  const p2 = useParallax(1.2);
+  const p3 = useParallax(1.8);
 
   return (
     <div aria-hidden className="fixed inset-0 z-0 overflow-hidden pointer-events-none">

@@ -1,5 +1,42 @@
 export const PROJECTS = [
   {
+    id: "polb",
+    title: "Online Banking Enrollment Platform",
+    org: "Valley Bank",
+    wip: true,
+    summary:
+      "A new enrollment platform for Personal Online Banking, built to reduce account takeover fraud. Customers enroll through a guided UI that validates them against IBS core banking, runs Alloy fraud verification with Prove step-up when needed, and only then creates their Q2 online banking login. Applications that need a human decision go to an internal Review Queue for Customer Care. Nine AKS microservices across UI, Experience, Process, and System layers, with Salesforce planned for phase 2.",
+    href: null,
+    code: null,
+    tags: [
+      "C#",
+      "ASP.NET Core",
+      "Clean Architecture",
+      "Microservices",
+      "AKS",
+      "MySQL",
+      "Flyway",
+      "Entra ID",
+      "REST API",
+      "Grafana",
+      "Fraud Prevention",
+      "Agile/Scrum"
+    ],
+    impact: [
+      "Leading the project with one intern: stack, repo structure, and work breakdown",
+      "Nine AKS microservices across UI, EXP, PRC, and SYS layers",
+      "Process layer owns eligibility and routing; System services own every outbound call",
+      "Built ibs-customer-search-sys, the first IBS service on AKS, for SSN search and passcode checks",
+      "Dedicated System services for Alloy, Q2, and the MySQL enrollment database",
+      "Fraud verification with Alloy and Prove step-up before any login is created",
+      "Online banking login creation through Q2",
+      "Internal Review Queue with Entra ID SSO for Customer Care",
+      "Authored the Technical Solution Design for architecture review board approval",
+      "Built a Grafana dashboard monitoring all of the platform's services",
+      "Mentoring the intern across every layer, from user stories to sprint planning"
+    ],
+  },
+  {
     id: "dossier",
     title: "Dossier Studio Management & CRM",
     org: "Caitee Smith Photography",
@@ -42,10 +79,10 @@ export const PROJECTS = [
   },
   {
     id: "mire",
-    title: "MIRE File Viewer",
+    title: "MIRE Report Viewer",
     org: "Valley Bank",
     summary:
-      "A full-stack internal file viewer replacing legacy Synergy desktop software, built across five services: a Vue 3 SPA, an EXP/PRC/SYS ASP.NET Core microservice stack, and a shared blob file service. Bank teams can securely browse and preview documents stored in Azure Blob Storage, with SQL Server powering metadata and file indexing, deployed to AKS via Helm.",
+      "A production report viewer that replaced a legacy desktop application and the third-party vendor contract that came with it. Bank teams browse, search, and preview mainframe TXT and PDF reports, some of them multiple gigabytes, from Azure Blob Storage. Built across five services: a Vue 3 SPA, an EXP/PRC/SYS ASP.NET Core microservice chain, and a Python/FastAPI blob adapter, with SQL Server indexing report metadata and everything deployed to AKS via Helm.",
     href: null,
     code: null,
     tags: [
@@ -59,26 +96,35 @@ export const PROJECTS = [
       "Docker",
       "Helm",
       "Azure AD/Entra ID Auth",
+      "Python",
+      "FastAPI",
+      "pdf.js",
+      "Grafana",
       "Microservices",
       "REST API",
       "Azure DevOps",
       "CI/CD",
     ],
     impact: [
-      "Replaced legacy Synergy desktop software with a browser-based internal tool",
-      "Architected five-service system: UI, EXP, PRC, SYS, and blob file service",
-      "Vue 3 SPA with file browsing, search, and in-browser document preview",
+      "Replaced a legacy desktop app and eliminated a $60K/year vendor contract",
+      "Client-side error logging from Vue into the shared logging DB, viewed in Grafana",
+      "Architected five-service system: UI, EXP, PRC, SYS, and Python/FastAPI blob adapter",
+      "In-browser PDF viewer with pdf.js and client-side text extraction",
+      "Server-side pagination with concurrent blob window fetching",
+      "In-file search across TXT and PDF reports",
+      "Chunked file streaming, SAS URLs, and AD group-based access control",
       "ASP.NET Core EXP → PRC → SYS microservice chain with Azure Blob Storage and SQL Server",
       "Deployed to AKS via Helm charts with Entra ID SSO",
-      "Project skeleton became the team standard for C# microservice + Vue frontend AKS deployments"
+      "Project skeleton became the team standard for C# microservice + Vue frontend AKS deployments",
+      "Wrote the architecture docs, diagrams, and an Application Support triage runbook"
     ],
   },
   {
     id: "hotlist",
-    title: "HotList Search Service",
+    title: "Hotlist Verification Services",
     org: "Valley Bank",
     summary:
-      "A .NET 8 Azure Functions microservice built with Clean Architecture (SYS/EXP layers) to validate, process, and execute hotlist search requests in a regulated financial environment. The service performs multi-criteria searches across SQL Server datasets, derives customer type, and returns standardized, audit-friendly match responses for front-office teams.",
+      "Two C# microservices for the bank's Defi integration that screen customers against tens of thousands of regulated fraud records spanning decades. Built on .NET 8 Azure Functions with Clean Architecture (SYS/EXP layers), they validate, process, and execute hotlist searches in a regulated financial environment. The service performs multi-criteria searches across SQL Server datasets, derives customer type, and returns standardized, audit-friendly match responses for front-office teams.",
     href: null,
     code: null,
     tags: [
@@ -109,10 +155,10 @@ export const PROJECTS = [
   },
   {
     id: "hit",
-    title: "Health of IT (HIT) Microservices",
+    title: "VITALDash & HIT Microservices",
     org: "Valley Bank",
     summary:
-      "A .NET 8 Azure Functions ecosystem powering real-time product health visibility, automated notifications, and an internal Vue.js dashboard. The platform integrates Cosmos DB, Azure Service Bus, and structured observability patterns to support regulated, multi-environment operations across the bank.",
+      "A .NET 8 Azure Functions ecosystem behind VITALDash, the NOC's product health and notification dashboard, tracking 157 products with real-time status and automated notifications. The platform integrates Cosmos DB, Azure Service Bus, and structured observability patterns to support regulated, multi-environment operations across the bank.",
     href: null,
     code: null,
     tags: [
@@ -132,14 +178,51 @@ export const PROJECTS = [
       "Agile/Scrum"
     ],
     impact: [
-      "Delivered and maintained 8+ production Azure Functions across EXP/PRC/SYS layers",
+      "Delivered 6+ production Azure Functions across EXP/PRC/SYS layers",
+      "Lets the NOC broadcast outage alerts to ~2,500 employees across 157 products",
       "Built product-health APIs, nightly sync jobs, and real-time notification microservices",
       "Integrated Cosmos DB for storing product-health data and powering real-time dashboard queries",
       "Created structured logging patterns for cross-service traceability via App Insights",
       "Established IaC using Terraform and deployments through Azure Pipelines",
       "Produced clean API definitions with OpenAPI/Swagger",
       "Maintained unit test coverage with NUnit/Moq across validators and services",
-      "Enhanced the internal Vue.js dashboard with real-time product status rendering"
+      "Enhanced the internal Vue.js dashboard with real-time product status rendering",
+      "Built Service Bus-driven notifications delivered through topics and subscriptions",
+      "Led a CAB fix for prod pointing at Stage Cosmos DB (managed identity RBAC, CORS, config)",
+      "Mentored an intern on the project and ran its sprint ceremonies"
+    ]
+  },
+  {
+    id: "jobspawn",
+    title: "JobSpawn",
+    org: "Personal Project",
+    summary:
+      "A focused job application tracker, rebuilt from the ground up in Angular after outgrowing its original Python/Streamlit version. Log applications in seconds, drag them across a status board, and get a plain-language read on how the search is going: reply rates, wait times, what needs a follow-up, and a year of activity. Signed-out visitors get a read-only demo; signing in gives a private, persistent tracker.",
+    href: "https://jobspawn.netlify.app/",
+    code: "https://github.com/caiteesmith/application-tracker-ng",
+    tags: [
+      "Angular",
+      "TypeScript",
+      "Signals",
+      "Supabase",
+      "PostgreSQL",
+      "Row-Level Security",
+      "Vitest",
+      "Netlify",
+      "UX/UI",
+      "Product Design",
+      "Career Tools"
+    ],
+    img: "images/projects/jobspawn.png",
+    impact: [
+      "Rewrote a Python/Streamlit app in Angular 22 with standalone components, signals, and zoneless change detection",
+      "Kanban board with drag-and-drop across Wishlist, Applied, Screening, Interviewing, Offer, and Closed",
+      "Overview with a reply funnel, reply/interview/offer rates, and a 52-week activity calendar",
+      "Paste a job link and the company fills in for Greenhouse, Lever, Ashby, Workday, and more",
+      "Needs-attention queue for overdue follow-ups, stale interviews, and soon-to-ghost applications",
+      "Reply rate by location type, role category, and salary band, plus commute tracking",
+      "Charts hand-built in HTML and CSS with no charting library",
+      "Supabase Auth, Row-Level Security, and private Storage for posting screenshots"
     ]
   },
   {
@@ -279,46 +362,13 @@ export const PROJECTS = [
     ]
   },
   {
-    id: "application-tracker",
-    title: "ApplicationTracker",
-    org: "Personal Project",
-    summary:
-      "A streamlined job application tracker built with Python, Streamlit, and Supabase. Users can securely create accounts, log applications, track follow-ups, upload screenshots, and visualize their job search with clean analytics.",
-    href: "https://application-tracker-tool.streamlit.app/",
-    code: "https://github.com/caiteesmith/application-tracker",
-    tags: [
-      "Python",
-      "Streamlit",
-      "Supabase",
-      "Postgres",
-      "Auth",
-      "SQL",
-      "Data Visualization",
-      "Plotly",
-      "Sankey Diagram",
-      "UX/UI",
-      "Product Design",
-      "Career Tools"
-    ],
-    img: "images/projects/application-tracker-ss-2.png",
-    impact: [
-      "Implemented secure user auth and login with Supabase Auth",
-      "Designed an intuitive UI for logging job applications",
-      "Integrated persistent data storage using Supabase Postgres",
-      "Developed a Sankey diagram to visualize how applications flow across stages",
-      "Built an analytics dashboard summarizing total applications, unique companies, etc.",
-      "Added screenshot uploads to save job posting details before listings expire",
-      "Created fast, flexible filtering by status, location type, or keyword"
-    ]
-  },
-  {
     id: "portfolio",
     title: "Personal Portfolio",
     org: "Personal",
     summary:
       "A fully custom React + Vite portfolio that highlights engineering and photography work with a modern component architecture, Tailwind styling, accessibility-first UI, dark mode, and smooth Framer Motion animations. Designed for performance, maintainability, and a polished end-to-end user experience.",
     href: "https://caiteesmith.com/",
-    code: "https://github.com/caiteesmith/portfolio-main",
+    code: "https://github.com/caiteesmith/portfolio",
     tags: [
       "React",
       "Vite",
@@ -335,7 +385,7 @@ export const PROJECTS = [
       "Netlify",
       "CI/CD"
     ],
-    img: "/images/projects/portfolio-mat.webp",
+    img: "/images/projects/portfolio.webp",
     impact: [
       "Rebuilt a static Bootstrap site into a React SPA with modular components and Vite",
       "Implemented a design using Tailwind CSS and shared UI primitives for consistency",
@@ -373,28 +423,28 @@ export const PROJECTS = [
       "Improved UX consistency and accessibility across calculators"
     ]
   },
-  {
-    id: "feedback",
-    title: "Mobile Feedback Form",
-    org: "Thorlabs",
-    summary:
-      "Mobile-friendly product feedback form with validation, to be embedded within the Thorlabs Toolkit mobile app.",
-    href: "https://thorlabs-toolkit-feedback.netlify.app/",
-    code: "https://github.com/caiteesmith/Mobile-Feedback-Form",
-    tags: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Netlify",
-      "Form Validation",
-      "Mobile-first",
-      "UX/UI"
-    ],
-    img: "/images/projects/feedback.webp",
-    impact: [
-      "Lightweight, mobile-first form embedded via WKWebView",
-      "Client-side validation and clean error states",
-      "Zero-ops hosting/deploy previews with Netlify"
-    ]
-  }
+  // {
+  //   id: "feedback",
+  //   title: "Mobile Feedback Form",
+  //   org: "Thorlabs",
+  //   summary:
+  //     "Mobile-friendly product feedback form with validation, to be embedded within the Thorlabs Toolkit mobile app.",
+  //   href: "https://thorlabs-toolkit-feedback.netlify.app/",
+  //   code: "https://github.com/caiteesmith/Mobile-Feedback-Form",
+  //   tags: [
+  //     "HTML",
+  //     "CSS",
+  //     "JavaScript",
+  //     "Netlify",
+  //     "Form Validation",
+  //     "Mobile-first",
+  //     "UX/UI"
+  //   ],
+  //   img: "/images/projects/feedback.webp",
+  //   impact: [
+  //     "Lightweight, mobile-first form embedded via WKWebView",
+  //     "Client-side validation and clean error states",
+  //     "Zero-ops hosting/deploy previews with Netlify"
+  //   ]
+  // }
 ];

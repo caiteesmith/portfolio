@@ -15,52 +15,67 @@ import {
  *  ---------------------------- */
 const ROLES = [
   {
-    role: "Software Engineer",
+    role: "Software Engineer, AVP",
     org: "Valley Bank",
-    when: "June 2024 - now",
+    when: "Jan 2025 - now",
     logo: "vb",
     chips: [
       ".NET 10",
       "C#",
-      "Vue.js",
+      "ASP.NET Core",
+      "Vue 3",
       "Azure Functions",
       "SQL Server",
+      "MySQL",
       "Cosmos DB",
+      "Azure Blob Storage",
+      "Azure Service Bus",
       "Microservices",
       "REST APIs",
       "OpenAPI/Swagger",
       "Clean Architecture",
+      "Entra ID SSO",
       "Azure DevOps",
       "Terraform",
       "CI/CD",
       "Docker",
       "Kubernetes (AKS)",
+      "Helm",
       "Key Vault",
-      "Streamlit",
+      "Grafana & Loki",
+      "Structured Logging",
+      "App Insights",
       "Python",
+      "FastAPI",
       "NUnit",
       "Moq",
-      "Vitest"
+      "Vitest",
+      "Mentorship",
+      "Scrum"
     ],
     impact: [
-      "Built and deployed a full-stack internal document management application solo in four weeks, replacing a legacy desktop tool with a Vue.js, .NET 10, Azure Blob Storage, and SQL Server solution featuring custom UI design, SSO, filtered search, chunked file streaming, and pagination across five AKS-deployed microservices",
-      "Served as solution architect for a Streamlit/DataRobot chatbot, producing technical solution designs and system diagrams, then productionized the prototype by containerizing it, implementing SSO, and deploying to AKS via Helm charts and Azure DevOps pipelines",
-      "Delivered 8+ C#/.NET Azure Function microservices powering a product health notification system, using Cosmos DB for storage, built with Terraform and Azure DevOps CI/CD pipelines and 80%+ unit test coverage",
-      "Developed the HotList customer search microservice supporting multi-criteria queries across regulated financial datasets using SQL Server, repository patterns, and layered validation",
-      "Authored OpenAPI specifications across all developed microservices, establishing consistent API contracts and enabling seamless cross-team integration",
-      "Diagnosed and resolved production incidents within a regulated financial environment, maintaining audit readiness through CAB submissions, structured logging, and standardized response envelopes",
-      "Automated Python data transformation workflows for ingesting and synchronizing product health data into Cosmos DB",
+      "Eliminated a $60K/year vendor contract by architecting and shipping MIRE, a full-stack report viewer that replaced a legacy desktop app and serves TBs of mainframe reports through five AKS microservices (Vue 3, ASP.NET Core, Python/FastAPI, Azure Blob Storage) with Entra ID SSO, large-file streaming, and in-file search",
+      "Established MIRE's structure as the team's standard skeleton for C# microservice + Vue 3 + AKS deployments, and authored all of its architecture documentation and diagrams",
+      "Leading the bank's new online banking enrollment platform to reduce account takeover fraud: nine AKS microservices powering customer enrollment and an internal Review Queue, integrating IBS, Alloy, Prove, and Q2, with a Technical Solution Design authored for architecture review board approval",
+      "Delivered 6+ C# Azure Function microservices behind VITALDash that let the NOC broadcast outage alerts to all ~2,500 employees across 157 products, using Cosmos DB and Azure Service Bus, with Terraform, Azure DevOps CI/CD, and 80%+ unit test coverage",
+      "Built two C# Hotlist verification microservices for the bank's Defi integration, screening customers against tens of thousands of regulated fraud records spanning decades, with multi-criteria matching and layered validation",
+      "Served as solution architect for a Streamlit/DataRobot chatbot, producing technical solution designs and system diagrams, then productionized it by containerizing it, implementing SSO, and deploying to AKS via Helm charts and Azure DevOps pipelines",
+      "Lead and mentor multiple interns across projects: writing user stories, planning sprints, running daily stand-ups, and pairing across every layer of the stack",
+      "Added client-side error and warning logging from Vue UIs through an EXP endpoint into the shared logging database, queried in Grafana alongside Loki",
+      "Diagnosed production incidents across AKS and Azure, including a gateway-wide outage traced to one malformed App Configuration entry, OOMKilled pods, and cascading HttpClient timeouts, using kubectl, App Insights, Grafana, and Loki",
+      "Write technical solution designs, OpenAPI specs, onboarding guides, and Application Support runbooks, and maintain audit readiness through CAB submissions in a regulated environment",
+      "Automated Python data workflows (ETL, bulk loads with retry and dry-run modes) for syncing product health data into Cosmos DB",
     ]
   },
-  // {
-  //   role: "Software Engineering Intern",
-  //   org: "Valley Bank",
-  //   when: "June 2024 - Dec 2024",
-  //   logo: "vb",
-  //   chips: ["Technical documentation"]
-  // },
   {
-    role: "Software Engineer",
+    role: "Application Development Intern",
+    org: "Valley Bank",
+    when: "June 2024 - Dec 2024",
+    logo: "vb",
+    chips: []
+  },
+  {
+    role: "Mobile Application Developer/Digital Marketing Specialist",
     org: "Thorlabs",
     when: "July 2023 - May 2024",
     logo: "thorlabs",
@@ -72,13 +87,22 @@ const ROLES = [
       "Cross-Team Collaboration",
       "Swift (iOS)",
       "Java (Android)",
-      "App Store & Play Store"
+      "App Store & Play Store",
+      "Digital Marketing",
+      "Web Design",
+      "Website Development",
+      "Photography",
+      "Social Media Content"
     ],
     impact: [
       "Led redesign and modernization of cross-platform optical calculator apps (iOS & Android) used by global customers",
       "Translated complex optical formulas into accurate, intuitive mobile interactions for non-technical users",
       "Owned release management across App Store and Google Play, including build pipelines, QA workflows, and versioning",
-      "Collaborated with optics engineers, product teams, and QA to refine requirements and validate scientific accuracy"
+      "Collaborated with optics engineers, product teams, and QA to refine requirements and validate scientific accuracy",
+      "Shipped 3 production releases to a global customer base across the App Store and Google Play",
+      "Designed and built new modals and pages for the Thorlabs website",
+      "Shot professional photography of Thorlabs facilities and for social media posts",
+      "Wrote social media posts for the company's channels"
     ]
   },
   {
@@ -121,10 +145,11 @@ const ROLES = [
       "CSS3",
       "JavaScript",
       "PHP",
-      "WordPress"
+      "WordPress",
+      "Webflow"
     ],
     impact: [
-      "Owned frontend architecture for high-traffic marketing sites and landing pages powering hundreds of B2B demand-gen campaigns",
+      "Owned end-to-end production of 50-100 custom campaign landing pages (HTML, CSS, PHP) and HTML emails per month across 100+ B2B client accounts, with same-day turnaround",
       "Built reusable HTML/CSS templates and modular PHP components to accelerate campaign delivery",
       "Optimized sites for SEO, page speed, and mobile experiences, improving conversion rates across multiple client verticals",
       "Led long-term client support, troubleshooting, and iterative enhancements across multi-year engagements",
@@ -405,7 +430,7 @@ function buildValleyGroupCard(valleyRoles, nowTick) {
     type: "group",
     key: "valley-bank-group",
     subtitle: "Valley Bank",
-    title: "Software Engineer",
+    title: "Software Engineer, AVP",
     when: "June 2024 - now",
     logo: "vb",
     chips: mergedChips,

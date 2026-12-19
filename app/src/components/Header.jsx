@@ -41,7 +41,6 @@ export default function Header({ dark, setDark, active }) {
 
         <nav className="hidden md:flex items-center gap-1">
           {NAV.map((item) => {
-            const isActive = active === item.id;
             return (
               <Button
                 key={item.id}

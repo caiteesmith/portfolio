@@ -12,7 +12,8 @@ export default function About() {
         </CardHeader>
         <CardContent className="space-y-4 pb-4">
           <p>
-            I'm a Software Engineer specializing in C# and Azure. 
+            I'm a full-stack Software Engineer specializing in C#/.NET and Azure, 
+            with Vue, React, and Angular on the front end. 
             My focus is on building reliable, testable services from clear requirements, always with an eye on 
             observability, clean architecture, and leaving codebases better than I found them. 
             I like solving problems in a way that keeps systems maintainable and teams confident.
@@ -22,7 +23,9 @@ export default function About() {
             I value Agile practices, Scrum, and strong documentation because they keep teams aligned, 
             make context easy to share, and give delivery a sense of rhythm. 
             Clear process means we can spend less time misaligned and untangling miscommunication 
-            and more time solving the right problems together.
+            and more time solving the right problems together. 
+            These days that also means mentoring interns: writing stories with them, 
+            running our sprints, and pairing on every layer of the stack.
           </p>
 
           <p>
@@ -71,7 +74,10 @@ export default function About() {
           <CardContent className="flex flex-wrap gap-2 pb-4">
             {[
               "🚗 Drives a 2020 Subaru WRX STI",
-              "🏔️ Hiked 35/46 ADK High Peaks",
+              "🏍️ Rides a 2026 Yamaha MT-03",
+              "🏔️ Hiked 36/46 ADK High Peaks",
+              "🔥 13/23 ADK Fire Towers",
+              "⛰️ 3/33 Catskill 3500",
               "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Traveled to Scotland",
               "🇮🇪 Traveled to Ireland",
               "🇯🇵 Traveled to Japan",

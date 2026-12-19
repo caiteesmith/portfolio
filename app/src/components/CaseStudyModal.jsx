@@ -28,10 +28,11 @@ export default function CaseStudyModal({ open, onClose }) {
   if (!open) return null;
 
   const titleMap = {
-    hit: "Health of IT (HIT)",
+    polb: "Online Banking Enrollment Platform",
+    hit: "VITALDash & HIT Microservices",
     chatbots: "AI/ML Chatbot Containerization",
-    hotlist: "HotList Search Service",
-    mire: "MIRE File Viewer",
+    hotlist: "Hotlist Verification Services",
+    mire: "MIRE Report Viewer",
   };
 
   const title = titleMap[open] ?? "Case Study";
@@ -209,7 +210,7 @@ export default function CaseStudyModal({ open, onClose }) {
               <div>
                 <p className="font-semibold">My role</p>
                 <ul className="list-disc ml-5 mt-1 space-y-1">
-                  <li>Owned 12+ .NET 8 microservices end-to-end</li>
+                  <li>Delivered 6+ .NET 8 microservices end-to-end</li>
                   <li>Designed REST APIs with OpenAPI</li>
                   <li>Cosmos DB modeling &amp; Service Bus messaging</li>
                   <li>Observability (structured logging, envelopes)</li>
@@ -340,7 +341,8 @@ export default function CaseStudyModal({ open, onClose }) {
             <p className="mt-3 text-sm opacity-90">
               <strong>Case Study</strong>
               <br />
-              SYS-layer .NET 8 service for HotList customer search. Runs as an Azure Function,
+              C# verification microservices for the bank's Defi integration, screening customers against
+              tens of thousands of regulated fraud records spanning decades. The SYS-layer .NET 8 service runs as an Azure Function,
               validates flexible multi-field search requests, queries customer data in SQL Server,
               and uses Azure platform services (Application Insights, Key Vault, App Configuration)
               to support observability and secure configuration for the experience layer.
@@ -375,7 +377,7 @@ export default function CaseStudyModal({ open, onClose }) {
 
                 {/* SYS Layer */}
                 <rect x="350" y="40" width="380" height="240" rx="18" fill="url(#gl-yellow)" opacity=".15" stroke="currentColor" strokeOpacity=".35" strokeDasharray="6 6" />
-                <text x="540" y="68" textAnchor="middle" className="fill-current text-[12px] font-medium">System Layer (SYS) — Azure Functions</text>
+                <text x="540" y="68" textAnchor="middle" className="fill-current text-[12px] font-medium">System Layer (SYS): Azure Functions</text>
 
                 <rect x="380" y="120" width="160" height="50" rx="10" fill="url(#gl-pink)" opacity=".25" />
                 <text x="460" y="150" textAnchor="middle" className="fill-current text-[12px]">Request Validation</text>
@@ -459,14 +461,177 @@ export default function CaseStudyModal({ open, onClose }) {
           </>
         )}
 
+        {/* ===================== POLB ENROLLMENT CASE STUDY ===================== */}
+        {open === "polb" && (
+          <>
+            <p className="mt-3 text-sm opacity-90">
+              <strong>Case Study</strong> <span className="opacity-70">(in progress)</span>
+              <br />
+              A new enrollment platform for Personal Online Banking, built to reduce account
+              takeover fraud. Customers enroll through a guided UI that validates them against IBS
+              core banking, runs Alloy fraud verification with Prove step-up when needed, and only
+              then creates their Q2 online banking login. Applications that need a human decision
+              land in an internal Review Queue for Customer Care, with Salesforce planned for phase 2.
+            </p>
+
+            <div className="mt-5 rounded-xl p-4 ring-1 ring-black/5 dark:ring-white/10 bg-white/90 dark:bg-zinc-900/60">
+              <p className="text-xs mb-2 font-medium opacity-70">Architecture Overview (simplified)</p>
+
+              <svg viewBox="0 0 1080 530" className="w-full max-w-5xl mx-auto" role="img" aria-label="Enrollment platform architecture: enrollment and review UIs call experience services, which call the disposition process service. It calls system services for IBS customer search, Alloy, Q2, and the enrollment database, plus existing IBS services.">
+                <defs>
+                  <linearGradient id="pl1" x1="0" x2="1">
+                    <stop offset="0%" stopColor="#f69fae" />
+                    <stop offset="100%" stopColor="#9fa7ff" />
+                  </linearGradient>
+                  <linearGradient id="pl2" x1="0" x2="1">
+                    <stop offset="0%" stopColor="#ffbb99" />
+                    <stop offset="100%" stopColor="#d1c2ff" />
+                  </linearGradient>
+                </defs>
+
+                {/* Actors */}
+                <rect x="10" y="85" width="120" height="60" rx="12" fill="url(#pl1)" opacity=".18" stroke="currentColor" strokeOpacity=".25" />
+                <text x="70" y="112" textAnchor="middle" className="fill-current text-[12px] font-medium">Customer</text>
+                <text x="70" y="128" textAnchor="middle" className="fill-current text-[11px] opacity-75">Browser</text>
+
+                <rect x="10" y="345" width="120" height="60" rx="12" fill="url(#pl1)" opacity=".18" stroke="currentColor" strokeOpacity=".25" />
+                <text x="70" y="372" textAnchor="middle" className="fill-current text-[12px] font-medium">Customer Care</text>
+                <text x="70" y="388" textAnchor="middle" className="fill-current text-[11px] opacity-75">Entra ID SSO</text>
+
+                {/* AKS boundary */}
+                <rect x="145" y="30" width="680" height="460" rx="18" fill="url(#pl2)" opacity=".10" stroke="currentColor" strokeOpacity=".40" strokeDasharray="7 5" />
+                <text x="485" y="52" textAnchor="middle" className="fill-current text-[12px] font-medium">AKS · UI / EXP / PRC / SYS layers</text>
+
+                {/* UI */}
+                <rect x="160" y="80" width="140" height="70" rx="10" fill="url(#pl1)" opacity=".28" />
+                <text x="230" y="108" textAnchor="middle" className="fill-current text-[11px] font-medium">polb-enrollment-ui</text>
+                <text x="230" y="124" textAnchor="middle" className="fill-current text-[10px] opacity-75">Customer flow</text>
+
+                <rect x="160" y="340" width="140" height="70" rx="10" fill="url(#pl1)" opacity=".28" />
+                <text x="230" y="368" textAnchor="middle" className="fill-current text-[11px] font-medium">polb-review-ui</text>
+                <text x="230" y="384" textAnchor="middle" className="fill-current text-[10px] opacity-75">Review Queue</text>
+
+                {/* EXP */}
+                <rect x="315" y="80" width="140" height="70" rx="10" fill="url(#pl1)" opacity=".28" />
+                <text x="385" y="108" textAnchor="middle" className="fill-current text-[11px] font-medium">polb-enrollment-exp</text>
+                <text x="385" y="124" textAnchor="middle" className="fill-current text-[10px] opacity-75">ASP.NET Core</text>
+
+                <rect x="315" y="340" width="140" height="70" rx="10" fill="url(#pl1)" opacity=".28" />
+                <text x="385" y="368" textAnchor="middle" className="fill-current text-[11px] font-medium">polb-review-exp</text>
+                <text x="385" y="384" textAnchor="middle" className="fill-current text-[10px] opacity-75">ASP.NET Core</text>
+
+                {/* PRC */}
+                <rect x="470" y="205" width="145" height="80" rx="10" fill="url(#pl1)" opacity=".28" />
+                <text x="542" y="235" textAnchor="middle" className="fill-current text-[11px] font-medium">polb-disposition-prc</text>
+                <text x="542" y="251" textAnchor="middle" className="fill-current text-[10px] opacity-75">Eligibility · Routing</text>
+                <text x="542" y="266" textAnchor="middle" className="fill-current text-[10px] opacity-60">Orchestrates the flow</text>
+
+                {/* Existing IBS services */}
+                <rect x="470" y="410" width="145" height="62" rx="10" fill="url(#pl1)" opacity=".16" stroke="currentColor" strokeOpacity=".25" strokeDasharray="4 3" />
+                <text x="542" y="435" textAnchor="middle" className="fill-current text-[11px] font-medium">Existing IBS sys</text>
+                <text x="542" y="451" textAnchor="middle" className="fill-current text-[10px] opacity-75">Profile · Email · Phone</text>
+
+                {/* SYS */}
+                {[
+                  ["ibs-customer-search-sys", "SSN search · Passcode", 70],
+                  ["alloy-integration-sys", "Fraud verification", 175],
+                  ["q2-enrollment-sys", "Login creation", 280],
+                  ["polb-enrollment-sys", "Applications · Activity", 385],
+                ].map(([name, sub, y]) => (
+                  <g key={name}>
+                    <rect x="640" y={y} width="170" height="66" rx="10" fill="url(#pl1)" opacity=".28" />
+                    <text x="725" y={y + 28} textAnchor="middle" className="fill-current text-[11px] font-medium">{name}</text>
+                    <text x="725" y={y + 44} textAnchor="middle" className="fill-current text-[10px] opacity-75">{sub}</text>
+                    <line x1="615" y1="245" x2="640" y2={y + 33} stroke="currentColor" strokeOpacity=".6" strokeWidth="1.5" />
+                  </g>
+                ))}
+
+                {/* Externals */}
+                {[
+                  ["IBS", "FIS core banking", 70],
+                  ["Alloy", "Prove step-up via SDK", 175],
+                  ["Q2", "Online banking", 280],
+                  ["MySQL", "PolbEnrollment DB", 385],
+                ].map(([name, sub, y]) => (
+                  <g key={name}>
+                    <rect x="860" y={y + 4} width="200" height="58" rx="10" fill="url(#pl1)" opacity=".20" stroke="currentColor" strokeOpacity=".25" />
+                    <text x="960" y={y + 29} textAnchor="middle" className="fill-current text-[12px] font-medium">{name}</text>
+                    <text x="960" y={y + 46} textAnchor="middle" className="fill-current text-[11px] opacity-75">{sub}</text>
+                    <line x1="810" y1={y + 33} x2="860" y2={y + 33} stroke="currentColor" strokeWidth="2" />
+                  </g>
+                ))}
+
+                {/* Salesforce phase 2 */}
+                <rect x="860" y="470" width="200" height="44" rx="10" fill="none" stroke="currentColor" strokeOpacity=".35" strokeDasharray="5 4" />
+                <text x="960" y="497" textAnchor="middle" className="fill-current text-[11px] opacity-70">Salesforce (phase 2)</text>
+
+                {/* Arrows */}
+                <g stroke="currentColor" strokeWidth="2">
+                  <line x1="130" y1="115" x2="160" y2="115" />
+                  <line x1="130" y1="375" x2="160" y2="375" />
+                  <line x1="300" y1="115" x2="315" y2="115" />
+                  <line x1="300" y1="375" x2="315" y2="375" />
+                  <line x1="455" y1="115" x2="490" y2="205" />
+                  <line x1="455" y1="375" x2="490" y2="285" />
+                  <line x1="542" y1="285" x2="542" y2="410" strokeOpacity=".6" />
+                </g>
+              </svg>
+            </div>
+
+            <div className="mt-5 grid md:grid-cols-2 gap-4 text-sm">
+              <div>
+                <p className="font-semibold">My role</p>
+                <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <li>Leading the project with one intern, defining the stack, repo structure, and work breakdown</li>
+                  <li>Designed the layered UI, Experience, Process, and System architecture following the team's clean architecture standard</li>
+                  <li>Kept every outbound call in a System service: the Process layer decides outcomes, System services only talk to IBS, Alloy, Q2, and the database</li>
+                  <li>Built ibs-customer-search-sys, the first IBS service deployed to AKS, for SSN search and passcode checks</li>
+                  <li>Authored the Technical Solution Design for architecture review board approval</li>
+                  <li>Built a Grafana dashboard monitoring all of the platform's services</li>
+                  <li>Wrote and split user stories into PR-sized work, and mentor the intern on the Alloy and Prove integrations</li>
+                </ul>
+              </div>
+              <div>
+                <p className="font-semibold">Goals</p>
+                <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <li>Reduce account takeover fraud during online banking enrollment</li>
+                  <li>Validate customers against core banking before a login is created</li>
+                  <li>Run fraud verification on every enrollment, with Prove step-up when needed</li>
+                  <li>Give Customer Care a Review Queue for applications that need a human decision</li>
+                  <li>Avoid storing full SSNs, and keep PII out of logs</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[
+                "C#", "ASP.NET Core", "Clean Architecture", "Microservices", "EXP/PRC/SYS",
+                "Azure Kubernetes Service (AKS)", "MySQL", "Flyway", "Entra ID", "REST API", "Grafana",
+                "IBS", "Alloy", "Prove", "Q2", "Fraud Prevention", "Agile/Scrum",
+              ].map((t) => (
+                <span
+                  key={t}
+                  className="text-xs px-2 py-1 rounded-full bg-black/4 dark:bg-white/8 ring-1 ring-black/5 dark:ring-white/10"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            <p className="mt-4 text-[12px] opacity-70">
+              *Simplified view. Decision rules, data fields, and integration details omitted for confidentiality.
+            </p>
+          </>
+        )}
+
         {/* ===================== MIRE CASE STUDY ===================== */}
         {open === "mire" && (
           <>
             <p className="mt-3 text-sm opacity-90">
               <strong>Case Study</strong>
               <br />
-              A browser-based internal file viewer replacing legacy Synergy desktop software,
-              built solo across five services. Internal users, primarily Loan Servicing, Levy
+              A browser-based report viewer replacing legacy Synergy desktop software,
+              built across five services, which I architected and led, with one teammate contributing a microservice. Internal users, primarily Loan Servicing, Levy
               and Subpoena, and related departments, can search for filed reports, preview
               documents in-browser, and navigate results without downloading files or using
               a separate desktop application.
@@ -650,12 +815,12 @@ export default function CaseStudyModal({ open, onClose }) {
               <div>
                 <p className="font-semibold">My role</p>
                 <ul className="list-disc ml-5 mt-1 space-y-1">
-                  <li>Sole engineer across all five repos from design through production AKS deployment</li>
+                  <li>Lead engineer across all five repos from design through production AKS deployment, with one teammate contributing a microservice</li>
                   <li>Authored architecture documentation covering component overview, environment tiers, DB schema, and traffic flow</li>
                   <li>Implemented SAS URL generation and chunked blob streaming for large file support</li>
                   <li>Built and wired all five Helm charts and Azure DevOps pipelines</li>
                   <li>Configured Entra ID OIDC SSO for auth-gated access</li>
-                  <li>Wrote all architecture documentation and diagrams covering component overview, environment tiers, DB schema, and traffic flow</li>
+                  <li>Added client-side error logging from the Vue UI through an EXP endpoint into the shared logging database, queried in Grafana alongside Loki</li>
                   <li>Authored a reusable project skeleton for Vue 3 frontend + ASP.NET Core microservice backend with AKS deployment, adopted as the team standard for future internal tools</li>
                 </ul>
               </div>
@@ -666,7 +831,8 @@ export default function CaseStudyModal({ open, onClose }) {
                   <li>Eliminated manual, email-based file distribution workflows</li>
                   <li>Users can now search, filter, and preview files entirely in the browser</li>
                   <li>SSO-enforced access aligned with bank identity standards</li>
-                  <li>Production-ready five-service system delivered as a solo engineer</li>
+                  <li>Eliminated a $60K/year third-party vendor contract</li>
+                  <li>Serves TBs of mainframe reports, including multi-GB files, through streaming and server-side pagination</li>
                   <li>Project skeleton became the team standard for new C# microservice + Vue frontend AKS deployments</li>
                 </ul>
               </div>
