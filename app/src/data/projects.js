@@ -123,38 +123,37 @@ export const PROJECTS = [
     ],
   },
   {
-    id: "hotlist",
-    categories: ["Backend & Cloud"],
-    title: "Hotlist Verification Services",
-    org: "Valley Bank",
+    id: "jobspawn",
+    categories: ["Frontend", "Full-Stack"],
+    title: "JobSpawn",
+    org: "Personal Project",
     summary:
-      "Two C# microservices for the bank's Defi integration that screen customers against tens of thousands of regulated fraud records spanning decades. Built on .NET 8 Azure Functions with Clean Architecture (SYS/EXP layers), they validate, process, and execute hotlist searches in a regulated financial environment. The service performs multi-criteria searches across SQL Server datasets, derives customer type, and returns standardized, audit-friendly match responses for front-office teams.",
-    href: null,
-    code: null,
+      "A focused job application tracker, rebuilt from the ground up in Angular after outgrowing its original Python/Streamlit version. Log applications in seconds, drag them across a status board, and get a plain-language read on how the search is going: reply rates, wait times, what needs a follow-up, and a year of activity. Signed-out visitors get a read-only demo; signing in gives a private, persistent tracker.",
+    href: "https://jobspawn.netlify.app/",
+    code: "https://github.com/caiteesmith/application-tracker-ng",
     tags: [
-      ".NET 8",
-      "C#",
-      "Clean Architecture",
-      "Azure Functions",
-      "SQL Server",
-      "Repository Pattern",
-      "OpenAPI",
-      "NUnit",
-      "Azure Key Vault",
-      "Application Insights",
-      "Azure DevOps"
+      "Angular",
+      "TypeScript",
+      "Signals",
+      "Supabase",
+      "PostgreSQL",
+      "Row-Level Security",
+      "Vitest",
+      "Netlify",
+      "UX/UI",
+      "Product Design",
+      "Career Tools"
     ],
+    img: "images/projects/jobspawn.webp",
     impact: [
-      "Built the SYS-layer service enabling regulated high-risk customer searches",
-      "Implemented conditional validation across five search criteria",
-      "Integrated SQL Server using repository patterns for multi-table queries",
-      "Authored implementation pattern docs for SQL Server access in Azure Functions",
-      "Defined clean DTO and contract boundaries across EXP → SYS → repository layers",
-      "Added customer-type derivation logic based on tax identifier rules",
-      "Standardized response modeling with field-level null suppression",
-      "Documented endpoints with OpenAPI/Swagger for partner alignment",
-      "Created NUnit tests for validation, business logic, mapping, and no-match cases",
-      "Supported teammate in building and deploying the EXP-layer microservice"
+      "Rewrote a Python/Streamlit app in Angular 22 with standalone components, signals, and zoneless change detection",
+      "Kanban board with drag-and-drop across Wishlist, Applied, Screening, Interviewing, Offer, and Closed",
+      "Overview with a reply funnel, reply/interview/offer rates, and a 52-week activity calendar",
+      "Paste a job link and the company fills in for Greenhouse, Lever, Ashby, Workday, and more",
+      "Needs-attention queue for overdue follow-ups, stale interviews, and soon-to-ghost applications",
+      "Reply rate by location type, role category, and salary band, plus commute tracking",
+      "Charts hand-built in HTML and CSS with no charting library",
+      "Supabase Auth, Row-Level Security, and private Storage for posting screenshots"
     ]
   },
   {
@@ -198,66 +197,102 @@ export const PROJECTS = [
     ]
   },
   {
-    id: "jobspawn",
-    categories: ["Frontend", "Full-Stack"],
-    title: "JobSpawn",
-    org: "Personal Project",
+    id: "portfolio",
+    categories: ["Frontend"],
+    title: "Personal Portfolio",
+    org: "Personal",
     summary:
-      "A focused job application tracker, rebuilt from the ground up in Angular after outgrowing its original Python/Streamlit version. Log applications in seconds, drag them across a status board, and get a plain-language read on how the search is going: reply rates, wait times, what needs a follow-up, and a year of activity. Signed-out visitors get a read-only demo; signing in gives a private, persistent tracker.",
-    href: "https://jobspawn.netlify.app/",
-    code: "https://github.com/caiteesmith/application-tracker-ng",
+      "A fully custom React + Vite portfolio that highlights engineering and photography work with a modern component architecture, Tailwind styling, accessibility-first UI, dark mode, and smooth Framer Motion animations. Designed for performance, maintainability, and a polished end-to-end user experience.",
+    href: "https://caiteesmith.com/",
+    code: "https://github.com/caiteesmith/portfolio",
     tags: [
-      "Angular",
-      "TypeScript",
-      "Signals",
-      "Supabase",
-      "PostgreSQL",
-      "Row-Level Security",
-      "Vitest",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide React",
+      "Responsive Design",
+      "Design Systems",
+      "Accessibility",
+      "Dark Mode",
+      "SEO",
+      "SPA",
+      "Performance Optimization",
       "Netlify",
-      "UX/UI",
-      "Product Design",
-      "Career Tools"
+      "CI/CD"
     ],
-    img: "images/projects/jobspawn.webp",
+    img: "/images/projects/portfolio.webp",
     impact: [
-      "Rewrote a Python/Streamlit app in Angular 22 with standalone components, signals, and zoneless change detection",
-      "Kanban board with drag-and-drop across Wishlist, Applied, Screening, Interviewing, Offer, and Closed",
-      "Overview with a reply funnel, reply/interview/offer rates, and a 52-week activity calendar",
-      "Paste a job link and the company fills in for Greenhouse, Lever, Ashby, Workday, and more",
-      "Needs-attention queue for overdue follow-ups, stale interviews, and soon-to-ghost applications",
-      "Reply rate by location type, role category, and salary band, plus commute tracking",
-      "Charts hand-built in HTML and CSS with no charting library",
-      "Supabase Auth, Row-Level Security, and private Storage for posting screenshots"
+      "Rebuilt a static Bootstrap site into a React SPA with modular components and Vite",
+      "Implemented a design using Tailwind CSS and shared UI primitives for consistency",
+      "Developed dark/light theme support with Tailwind and CSS variables",
+      "Integrated Framer Motion for subtle transitions and page-level animations",
+      "Configured Netlify CI/CD for automatic deployments from GitHub on every commit",
+      "Built reusable components for project cards, skill tags, and case studies"
     ]
   },
   {
-    id: "chatbots",
-    categories: ["Backend & Cloud", "Python & Data"],
-    title: "AI/ML Chatbot Containerization",
+    id: "hotlist",
+    categories: ["Backend & Cloud"],
+    title: "Hotlist Verification Services",
     org: "Valley Bank",
     summary:
-      "Modernizing internal DataRobot AI chatbots by containerizing services with Docker Compose and preparing them for Kubernetes deployment.",
+      "Two C# microservices for the bank's Defi integration that screen customers against tens of thousands of regulated fraud records spanning decades. Built on .NET 8 Azure Functions with Clean Architecture (SYS/EXP layers), they validate, process, and execute hotlist searches in a regulated financial environment. The service performs multi-criteria searches across SQL Server datasets, derives customer type, and returns standardized, audit-friendly match responses for front-office teams.",
     href: null,
     code: null,
     tags: [
-      "Docker",
-      "Docker Compose",
-      "DataRobot",
-      "Streamlit",
-      "Python",
-      "AI/ML",
-      "Containerization",
-      "Kubernetes"
+      ".NET 8",
+      "C#",
+      "Clean Architecture",
+      "Azure Functions",
+      "SQL Server",
+      "Repository Pattern",
+      "OpenAPI",
+      "NUnit",
+      "Azure Key Vault",
+      "Application Insights",
+      "Azure DevOps"
     ],
     impact: [
-      "Containerized multiple Streamlit applications for reproducible environments",
-      "Designed Docker Compose architecture to streamline local deployment",
-      "Improved reliability and portability across engineering teams",
-      "Laid groundwork for internal Kubernetes hosting and orchestration",
-      "Collaborated cross-team to align services with existing CI/CD and infrastructure"
+      "Built the SYS-layer service enabling regulated high-risk customer searches",
+      "Implemented conditional validation across five search criteria",
+      "Integrated SQL Server using repository patterns for multi-table queries",
+      "Authored implementation pattern docs for SQL Server access in Azure Functions",
+      "Defined clean DTO and contract boundaries across EXP → SYS → repository layers",
+      "Added customer-type derivation logic based on tax identifier rules",
+      "Standardized response modeling with field-level null suppression",
+      "Documented endpoints with OpenAPI/Swagger for partner alignment",
+      "Created NUnit tests for validation, business logic, mapping, and no-match cases",
+      "Supported teammate in building and deploying the EXP-layer microservice"
     ]
   },
+  // {
+  //   id: "chatbots",
+  //   categories: ["Backend & Cloud", "Python & Data"],
+  //   title: "AI/ML Chatbot Containerization",
+  //   org: "Valley Bank",
+  //   summary:
+  //     "Modernizing internal DataRobot AI chatbots by containerizing services with Docker Compose and preparing them for Kubernetes deployment.",
+  //   href: null,
+  //   code: null,
+  //   tags: [
+  //     "Docker",
+  //     "Docker Compose",
+  //     "DataRobot",
+  //     "Streamlit",
+  //     "Python",
+  //     "AI/ML",
+  //     "Containerization",
+  //     "Kubernetes"
+  //   ],
+  //   impact: [
+  //     "Containerized multiple Streamlit applications for reproducible environments",
+  //     "Designed Docker Compose architecture to streamline local deployment",
+  //     "Improved reliability and portability across engineering teams",
+  //     "Laid groundwork for internal Kubernetes hosting and orchestration",
+  //     "Collaborated cross-team to align services with existing CI/CD and infrastructure"
+  //   ]
+  // },
   // {
   //   id: "tiptap-editor",
   //   title: "Rich Text Editor Integration",
@@ -281,6 +316,35 @@ export const PROJECTS = [
   //     "Contributed UI/UX enhancements that improved clarity, readability, and consistency of internal product-status updates"
   //   ]
   // },
+  {
+    id: "thorlabs",
+    categories: ["Mobile"],
+    title: "Thorlabs Toolkit",
+    org: "Thorlabs",
+    summary:
+      "Optical calculator iOS and Android app revamp with improved UI and modules.",
+    href: "https://apps.apple.com/us/app/thorlabs-toolkit/id6475776756",
+    // code: "https://github.com/caiteesmith/ThorlabsToolkit-iOS",
+    tags: [
+      "Swift",
+      "Java",
+      "Xcode",
+      "Android Studio",
+      "Mobile",
+      "iOS",
+      "Android",
+      "UI/UX",
+      "Accessibility",
+      "App Store",
+      "Google Play Store"
+    ],
+    img: "/images/projects/thorlabs-toolkit.webp",
+    impact: [
+      "Refactored modules and modernized UI for clarity and speed",
+      "Shipped updates to both App Store and Google Play",
+      "Improved UX consistency and accessibility across calculators"
+    ]
+  },
   {
     id: "pet",
     categories: ["Python & Data"],
@@ -342,99 +406,35 @@ export const PROJECTS = [
       "Added Supabase authentication and a user-backed database so users can save data"
     ]
   },
-  {
-    id: "photo-ops-suite",
-    categories: ["Python & Data"],
-    title: "Photo Ops Suite",
-    org: "Caitee Smith Photography",
-    summary:
-      "A suite of wedding photographer-focused planning tools built with Python & Streamlit to help users create realistic timelines, plan around sunset and golden hour, and estimate post-processing workload.",
-    href: "https://photo-ops-suite.streamlit.app/",
-    code: "https://github.com/caiteesmith/photo-ops-suite",
-    tags: [
-      "Python",
-      "Streamlit",
-      "Product Design",
-      "UX/UI",
-      "Time-based calculations",
-      "API Integration",
-      "Geocoding",
-      "Pandas",
-      "Financial Modeling"
-    ],
-    img: "images/projects/photo-ops-suite.webp",
-    impact: [
-      "Designed a planning tool suite for real-world wedding photography workflows",
-      "Built a timeline engine that accounts for coverage limits, travel, buffers, and more",
-      "Implemented a location-aware sunset planner using geocoding and external APIs",
-      "Added a post-processing workload estimator to support delivery timelines",
-      "Built a CODB calculator to model costs, time, profit margin, and take-home pricing"
-    ]
-  },
-  {
-    id: "portfolio",
-    categories: ["Frontend"],
-    title: "Personal Portfolio",
-    org: "Personal",
-    summary:
-      "A fully custom React + Vite portfolio that highlights engineering and photography work with a modern component architecture, Tailwind styling, accessibility-first UI, dark mode, and smooth Framer Motion animations. Designed for performance, maintainability, and a polished end-to-end user experience.",
-    href: "https://caiteesmith.com/",
-    code: "https://github.com/caiteesmith/portfolio",
-    tags: [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Lucide React",
-      "Responsive Design",
-      "Design Systems",
-      "Accessibility",
-      "Dark Mode",
-      "SEO",
-      "SPA",
-      "Performance Optimization",
-      "Netlify",
-      "CI/CD"
-    ],
-    img: "/images/projects/portfolio.webp",
-    impact: [
-      "Rebuilt a static Bootstrap site into a React SPA with modular components and Vite",
-      "Implemented a design using Tailwind CSS and shared UI primitives for consistency",
-      "Developed dark/light theme support with Tailwind and CSS variables",
-      "Integrated Framer Motion for subtle transitions and page-level animations",
-      "Configured Netlify CI/CD for automatic deployments from GitHub on every commit",
-      "Built reusable components for project cards, skill tags, and case studies"
-    ]
-  },
-  {
-    id: "thorlabs",
-    categories: ["Mobile"],
-    title: "Thorlabs Toolkit",
-    org: "Thorlabs",
-    summary:
-      "Optical calculator iOS and Android app revamp with improved UI and modules.",
-    href: "https://apps.apple.com/us/app/thorlabs-toolkit/id6475776756",
-    // code: "https://github.com/caiteesmith/ThorlabsToolkit-iOS",
-    tags: [
-      "Swift",
-      "Java",
-      "Xcode",
-      "Android Studio",
-      "Mobile",
-      "iOS",
-      "Android",
-      "UI/UX",
-      "Accessibility",
-      "App Store",
-      "Google Play Store"
-    ],
-    img: "/images/projects/thorlabs-toolkit.webp",
-    impact: [
-      "Refactored modules and modernized UI for clarity and speed",
-      "Shipped updates to both App Store and Google Play",
-      "Improved UX consistency and accessibility across calculators"
-    ]
-  },
+  // {
+  //   id: "photo-ops-suite",
+  //   categories: ["Python & Data"],
+  //   title: "Photo Ops Suite",
+  //   org: "Caitee Smith Photography",
+  //   summary:
+  //     "A suite of wedding photographer-focused planning tools built with Python & Streamlit to help users create realistic timelines, plan around sunset and golden hour, and estimate post-processing workload.",
+  //   href: "https://photo-ops-suite.streamlit.app/",
+  //   code: "https://github.com/caiteesmith/photo-ops-suite",
+  //   tags: [
+  //     "Python",
+  //     "Streamlit",
+  //     "Product Design",
+  //     "UX/UI",
+  //     "Time-based calculations",
+  //     "API Integration",
+  //     "Geocoding",
+  //     "Pandas",
+  //     "Financial Modeling"
+  //   ],
+  //   img: "images/projects/photo-ops-suite.webp",
+  //   impact: [
+  //     "Designed a planning tool suite for real-world wedding photography workflows",
+  //     "Built a timeline engine that accounts for coverage limits, travel, buffers, and more",
+  //     "Implemented a location-aware sunset planner using geocoding and external APIs",
+  //     "Added a post-processing workload estimator to support delivery timelines",
+  //     "Built a CODB calculator to model costs, time, profit margin, and take-home pricing"
+  //   ]
+  // },
   // {
   //   id: "feedback",
   //   title: "Mobile Feedback Form",
