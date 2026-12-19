@@ -89,7 +89,7 @@ export default function Projects({ onOpenCaseStudy }) {
                       alt={`Screenshot of ${p.title}`}
                       loading="lazy"
                       decoding="async"
-                      className="rounded-lg w-full aspect-video object-cover mb-3"
+                      className="rounded-lg w-full aspect-video object-cover object-top mb-3"
                     />
                   ) : (
                     <div className="rounded-lg w-full aspect-video mb-3 bg-linear-to-br from-pink-300/40 via-violet-300/40 to-amber-300/40 grid place-items-center">

@@ -219,7 +219,7 @@ export const PROJECTS = [
       "Product Design",
       "Career Tools"
     ],
-    img: "images/projects/jobspawn.png",
+    img: "images/projects/jobspawn.webp",
     impact: [
       "Rewrote a Python/Streamlit app in Angular 22 with standalone components, signals, and zoneless change detection",
       "Kanban board with drag-and-drop across Wishlist, Applied, Screening, Interviewing, Offer, and Closed",
