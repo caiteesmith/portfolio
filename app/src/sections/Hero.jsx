@@ -60,7 +60,7 @@ export default function Hero(){
           ))}
         </ul>
       </div>
-      <div>
+      <div className="hidden md:block" aria-hidden="true">
         <Parallax strength={16}>
           <div className="relative w-full max-w-sm mx-auto">
             <div className="absolute -inset-6 rounded-4xl blur-2xl opacity-40 bg-linear-to-tr from-pink-300/30 via-violet-300/30 to-amber-300/30" />
