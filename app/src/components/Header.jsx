@@ -1,7 +1,8 @@
 // src/components/Header.jsx
 import { useEffect, useRef } from "react";
-import { Stars, Github, Linkedin, Moon, SunMedium } from "lucide-react";
+import { Stars, Github, Linkedin } from "lucide-react";
 import Button from "@/components/ui/Button";
+import ThemeToggle from "@/components/fun/ThemeToggle";
 
 const NAV = [
   { id: "expertise", label: "Expertise" },
@@ -75,14 +76,7 @@ export default function Header({ dark, setDark, active }) {
               <Linkedin className="h-5 w-5" />
             </Button>
           </a>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setDark((d) => !d)}
-            aria-label="Toggle theme"
-          >
-            {dark ? <Moon className="h-4 w-4" /> : <SunMedium className="h-4 w-4" />}
-          </Button>
+          <ThemeToggle dark={dark} setDark={setDark} />
         </div>
       </div>
     </header>
