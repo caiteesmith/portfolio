@@ -28,7 +28,7 @@ export default function CaseStudyModal({ open, onClose }) {
   if (!open) return null;
 
   const titleMap = {
-    polb: "Online Banking Enrollment Platform",
+    polb: "Personal Online Banking Enrollment Platform",
     dossier: "Dossier Studio Management & CRM",
     jobspawn: "JobSpawn",
     hit: "VITALDash & HIT Microservices",

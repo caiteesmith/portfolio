@@ -1,7 +1,15 @@
 import Badge from "@/components/ui/Badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import CountUp from "@/components/fun/CountUp";
 import { INTERESTS } from "@/data/interests";
 import { CURRENTLY } from "@/data/currently";
+
+const PERSONAL_STATS = [
+  { value: "80+", label: "weddings photographed" },
+  { value: "10 yrs", label: "as a professional photographer" },
+  { value: "36/46", label: "Adirondack High Peaks hiked" },
+  { value: "13/23", label: "ADK fire towers climbed" },
+];
 
 // Fun facts with a {done, total} show a progress bar on hover or focus.
 const FUN_FACTS = [
@@ -66,24 +74,37 @@ export default function About() {
         </Card>
 
         {/* Currently */}
-        <Card>
-          <CardHeader className="mb-2">
-            <CardTitle>Currently</CardTitle>
-          </CardHeader>
-          <CardContent className="pb-4">
-            <ul className="grid sm:grid-cols-3 gap-4 text-sm">
-              {CURRENTLY.map((c) => (
-                <li key={c.label} className="flex gap-2">
-                  <span aria-hidden="true">{c.emoji}</span>
-                  <span>
-                    <span className="font-semibold">{c.label}:</span>{" "}
-                    <span className="text-gray-600 dark:text-gray-400">{c.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
+        <div>
+          <h3 className="text-lg font-semibold mb-3">Currently</h3>
+          <ul className="grid sm:grid-cols-3 gap-4">
+            {CURRENTLY.map((c) => (
+              <li key={c.label}>
+                <Card className="h-full">
+                  <CardContent className="py-4">
+                    <div className="text-2xl mb-2" aria-hidden="true">{c.emoji}</div>
+                    <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                      {c.label}
+                    </p>
+                    <p className="text-sm mt-1">{c.text}</p>
+                  </CardContent>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Personal stats */}
+        {/* <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3" aria-label="Personal highlights">
+          {PERSONAL_STATS.map((s) => (
+            <li key={s.label} className="rounded-xl px-4 py-3 glass ring-1 ring-black/5 dark:ring-white/10 bg-white/50 dark:bg-white/5">
+              <CountUp
+                value={s.value}
+                className="block text-2xl font-extrabold tracking-tight bg-linear-to-r from-pink-500 via-violet-500 to-amber-500 bg-clip-text text-transparent"
+              />
+              <span className="block text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-snug">{s.label}</span>
+            </li>
+          ))}
+        </ul> */}
       </div>
 
       <div className="space-y-6">

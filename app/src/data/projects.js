@@ -2,7 +2,7 @@ export const PROJECTS = [
   {
     id: "polb",
     categories: ["Full-Stack", "Backend & Cloud"],
-    title: "Online Banking Enrollment Platform",
+    title: "Personal Online Banking Enrollment Platform",
     org: "Valley Bank",
     wip: true,
     summary:
@@ -85,7 +85,7 @@ export const PROJECTS = [
     title: "MIRE Report Viewer",
     org: "Valley Bank",
     summary:
-      "A production report viewer that replaced a legacy desktop application and the third-party vendor contract that came with it. Bank teams browse, search, and preview mainframe TXT and PDF reports, some of them multiple gigabytes, from Azure Blob Storage. Built across five services: a Vue 3 SPA, an EXP/PRC/SYS ASP.NET Core microservice chain, and a Python/FastAPI blob adapter, with SQL Server indexing report metadata and everything deployed to AKS via Helm.",
+      "A production report viewer that replaced a legacy desktop application and the third-party vendor contract that came with it. Bank teams browse, search, and preview mainframe TXT and PDF reports, some of them multiple gigabytes, from Azure Blob Storage. Built across five services: a Vue 3 SPA, an EXP/PRC/SYS ASP.NET Core microservice chain, and a Python/FastAPI blob adapter, with SQL Server indexing report metadata and everything deployed to AKS.",
     href: null,
     code: null,
     tags: [
@@ -97,8 +97,7 @@ export const PROJECTS = [
       "SQL Server",
       "AKS",
       "Docker",
-      "Helm",
-      "Azure AD/Entra ID Auth",
+      "Entra ID Auth",
       "Python",
       "FastAPI",
       "pdf.js",
@@ -116,9 +115,8 @@ export const PROJECTS = [
       "Server-side pagination with concurrent blob window fetching",
       "In-file search across TXT and PDF reports",
       "Chunked file streaming, SAS URLs, and AD group-based access control",
-      "ASP.NET Core EXP → PRC → SYS microservice chain with Azure Blob Storage and SQL Server",
-      "Deployed to AKS via Helm charts with Entra ID SSO",
-      "Project skeleton became the team standard for C# microservice + Vue frontend AKS deployments",
+      "EXP > PRC > SYS microservice chain with Azure Blob Storage and SQL Server",
+      "Deployed to AKS vwith Entra ID SSO",
       "Wrote the architecture docs, diagrams, and an Application Support triage runbook"
     ],
   },
@@ -191,8 +189,6 @@ export const PROJECTS = [
       "Produced clean API definitions with OpenAPI/Swagger",
       "Maintained unit test coverage with NUnit/Moq across validators and services",
       "Enhanced the internal Vue.js dashboard with real-time product status rendering",
-      "Built Service Bus-driven notifications delivered through topics and subscriptions",
-      "Led a CAB fix for prod pointing at Stage Cosmos DB (managed identity RBAC, CORS, config)",
       "Mentored an intern on the project and ran its sprint ceremonies"
     ]
   },
@@ -202,7 +198,7 @@ export const PROJECTS = [
     title: "Personal Portfolio",
     org: "Personal",
     summary:
-      "A fully custom React + Vite portfolio that highlights engineering and photography work with a modern component architecture, Tailwind styling, accessibility-first UI, dark mode, and smooth Framer Motion animations. Designed for performance, maintainability, and a polished end-to-end user experience.",
+      "A fully custom React portfolio that highlights engineering and photography work with a modern component architecture, styling, accessibility-first UI, dark mode, and smooth animations. Designed for performance, maintainability, and a polished end-to-end user experience.",
     href: "https://caiteesmith.com/",
     code: "https://github.com/caiteesmith/portfolio",
     tags: [
@@ -223,10 +219,9 @@ export const PROJECTS = [
     ],
     img: "/images/projects/portfolio.webp",
     impact: [
-      "Rebuilt a static Bootstrap site into a React SPA with modular components and Vite",
+      "Rebuilt a static Bootstrap site into a React SPA with modular components",
       "Implemented a design using Tailwind CSS and shared UI primitives for consistency",
       "Developed dark/light theme support with Tailwind and CSS variables",
-      "Integrated Framer Motion for subtle transitions and page-level animations",
       "Configured Netlify CI/CD for automatic deployments from GitHub on every commit",
       "Built reusable components for project cards, skill tags, and case studies"
     ]
@@ -316,13 +311,13 @@ export const PROJECTS = [
   //     "Contributed UI/UX enhancements that improved clarity, readability, and consistency of internal product-status updates"
   //   ]
   // },
-  {
+    {
     id: "thorlabs",
     categories: ["Mobile"],
     title: "Thorlabs Toolkit",
     org: "Thorlabs",
     summary:
-      "Optical calculator iOS and Android app revamp with improved UI and modules.",
+      "A commercially released optical calculator app for iOS and Android, used by Thorlabs customers worldwide. I led an end-to-end redesign: modernizing a legacy codebase, rebuilding the UI for clarity and speed, and adding new optical computation features, working with Thorlabs' optics engineers to make sure every result was scientifically accurate.",
     href: "https://apps.apple.com/us/app/thorlabs-toolkit/id6475776756",
     // code: "https://github.com/caiteesmith/ThorlabsToolkit-iOS",
     tags: [
@@ -330,49 +325,25 @@ export const PROJECTS = [
       "Java",
       "Xcode",
       "Android Studio",
-      "Mobile",
       "iOS",
       "Android",
+      "Mobile",
       "UI/UX",
       "Accessibility",
       "App Store",
-      "Google Play Store"
+      "Google Play Store",
+      "Release Management"
     ],
     img: "/images/projects/thorlabs-toolkit.webp",
     impact: [
-      "Refactored modules and modernized UI for clarity and speed",
-      "Shipped updates to both App Store and Google Play",
-      "Improved UX consistency and accessibility across calculators"
-    ]
-  },
-  {
-    id: "pet",
-    categories: ["Python & Data"],
-    title: "Pet Adoption Prediction Dashboard",
-    org: "Western Governors University",
-    summary:
-      "Streamlit dashboard with ML predictions for shelter adoption likelihood.",
-    href: "https://huggingface.co/spaces/caiteesmith/pet-adoption-prediction-dash",
-    code: "https://github.com/caiteesmith/c964-pet-adoption-prediction-dash",
-    tags: [
-      "Python",
-      "Machine Learning",
-      "Streamlit",
-      "Altair",
-      "Pandas",
-      "NumPy",
-      "Scikit-learn",
-      "Google Colab",
-      "Jupyter Notebooks",
-      "Hugging Face Spaces"
-    ],
-    img: "/images/projects/pet-adoption.webp",
-    impact: [
-      "Built interactive Streamlit dashboard for exploring shelter data",
-      "Implemented ML pipeline (feature engineering and model evaluation)",
-      "Clear visualizations with Altair; reproducible notebooks and code",
-      "Prototyped and trained models in Google Colab",
-      "Deployed interactive app via Hugging Face Spaces with GitHub CI/CD"
+      "Led the end-to-end redesign of a commercially released app on iOS and Android",
+      "Modernized a legacy codebase and refactored calculator modules",
+      "Added new optical computation features",
+      "Validated scientific accuracy with optics engineers, product, and QA",
+      "Owned the full App Store and Google Play release lifecycle",
+      "Shipped 3 production releases to a global customer base",
+      "Improved UX consistency and accessibility across every calculator",
+      "Built a companion in-app feedback form for user reports"
     ]
   },
   {
@@ -404,6 +375,36 @@ export const PROJECTS = [
       "Designed a mortgage payoff calculator to see amortization and early payoff timelines",
       "Enabled exportable snapshots and CSV outputs for portability and offline analysis",
       "Added Supabase authentication and a user-backed database so users can save data"
+    ]
+  },
+  {
+    id: "pet",
+    categories: ["Python & Data"],
+    title: "Pet Adoption Prediction Dashboard",
+    org: "Western Governors University",
+    summary:
+      "Streamlit dashboard with ML predictions for shelter adoption likelihood.",
+    href: "https://huggingface.co/spaces/caiteesmith/pet-adoption-prediction-dash",
+    code: "https://github.com/caiteesmith/c964-pet-adoption-prediction-dash",
+    tags: [
+      "Python",
+      "Machine Learning",
+      "Streamlit",
+      "Altair",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Google Colab",
+      "Jupyter Notebooks",
+      "Hugging Face Spaces"
+    ],
+    img: "/images/projects/pet-adoption.webp",
+    impact: [
+      "Built interactive Streamlit dashboard for exploring shelter data",
+      "Implemented ML pipeline (feature engineering and model evaluation)",
+      "Clear visualizations with Altair; reproducible notebooks and code",
+      "Prototyped and trained models in Google Colab",
+      "Deployed interactive app via Hugging Face Spaces with GitHub CI/CD"
     ]
   },
   // {
