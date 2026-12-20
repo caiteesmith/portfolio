@@ -70,3 +70,12 @@
     color: var(--cta-pink);
   }
 }
+/* ===== Fun: footer motorcycle + cat (right to left) ===== */
+.cs-rider { right: -60px; animation: cs-ride 9s linear forwards, cs-bump .3s ease-in-out infinite alternate; }
+.cs-cat { right: -60px; animation: cs-ride 11s linear 1.4s forwards, cs-bump .18s ease-in-out infinite alternate; }
+@keyframes cs-ride { from { right: -60px; } to { right: calc(100% + 60px); } }
+@keyframes cs-bump { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-rider, .cs-cat { display: none; }
+}

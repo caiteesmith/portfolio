@@ -3,6 +3,7 @@ import Input from "@/components/ui/Input";
 import Textarea from "@/components/ui/Textarea";
 import Button from "@/components/ui/Button";
 import { Send, Mail, Linkedin, FileText } from "lucide-react";
+import Magnetic from "@/components/fun/Magnetic";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import burst from "@/utils/burst";
 
@@ -33,7 +34,7 @@ export default function Contact(){
           with Vue, React, or Angular on the front end. Email or LinkedIn is the fastest way to reach me.
         </CardDescription>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button asChild size="sm" variant="primaryPink"><a href="mailto:caiteecodes@gmail.com"><Mail className="h-4 w-4 mr-2" />Email me</a></Button>
+          <Magnetic><Button asChild size="sm" variant="primaryPink"><a href="mailto:caiteecodes@gmail.com"><Mail className="h-4 w-4 mr-2" />Email me</a></Button></Magnetic>
           <Button asChild size="sm" variant="outline"><a href="https://www.linkedin.com/in/caiteesmith/" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4 mr-2" />LinkedIn</a></Button>
           <Button asChild size="sm" variant="outline"><a href="docs/Resume-Caitlyn-Smith-nocontact.pdf" target="_blank" rel="noreferrer"><FileText className="h-4 w-4 mr-2" />Resumé</a></Button>
         </div>
