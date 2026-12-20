@@ -54,16 +54,17 @@ const ROLES = [
       "Scrum"
     ],
     impact: [
+      "Built and deployed 22 microservices across five production systems, maintaining 80%+ unit test coverage across all of them",
       "Eliminated a $60K/year vendor contract by architecting and shipping MIRE, a full-stack report viewer that replaced a legacy desktop app and serves TBs of mainframe reports through five AKS microservices (Vue 3, ASP.NET Core, Python/FastAPI, Azure Blob Storage) with Entra ID SSO, large-file streaming, and in-file search",
-      "Established MIRE's structure as the team's standard skeleton for C# microservice + Vue 3 + AKS deployments, and authored all of its architecture documentation and diagrams",
       "Leading the bank's new online banking enrollment platform to reduce account takeover fraud: nine AKS microservices powering customer enrollment and an internal Review Queue, integrating IBS, Alloy, Prove, and Q2, with a Technical Solution Design authored for architecture review board approval",
-      "Delivered 6+ C# Azure Function microservices behind VITALDash that let the NOC broadcast outage alerts to all ~2,500 employees across 157 products, using Cosmos DB and Azure Service Bus, with Terraform, Azure DevOps CI/CD, and 80%+ unit test coverage",
+      "Built the bank's first IBS core banking microservice deployed to AKS",
+      "Delivered 6+ C# Azure Function microservices behind VITALDash that let the NOC broadcast outage alerts to all ~2,500 employees across 157 products, using Cosmos DB and Azure Service Bus, with Terraform and Azure DevOps CI/CD",
       "Built two C# Hotlist verification microservices for the bank's Defi integration, screening customers against tens of thousands of regulated fraud records spanning decades, with multi-criteria matching and layered validation",
-      "Served as solution architect for a Streamlit/DataRobot chatbot, producing technical solution designs and system diagrams, then productionized it by containerizing it, implementing SSO, and deploying to AKS via Helm charts and Azure DevOps pipelines",
-      "Lead and mentor multiple interns across projects: writing user stories, planning sprints, running daily stand-ups, and pairing across every layer of the stack",
-      "Added client-side error and warning logging from Vue UIs through an EXP endpoint into the shared logging database, queried in Grafana alongside Loki",
+      "Served as solution architect for a Streamlit/DataRobot chatbot, producing a technical solution design and system diagrams, then productionized it by containerizing it and deploying to AKS via Azure DevOps pipelines",
+      "Lead and mentor two technical interns across projects: writing user stories, planning sprints, running daily stand-ups, and pairing across every layer of the stack",
+      "Built observability into my services: a Grafana dashboard covering every enrollment platform service, and client-side error logging from Vue UIs into the shared logging database alongside Loki",
       "Diagnosed production incidents across AKS and Azure, including a gateway-wide outage traced to one malformed App Configuration entry, OOMKilled pods, and cascading HttpClient timeouts, using kubectl, App Insights, Grafana, and Loki",
-      "Write technical solution designs, OpenAPI specs, onboarding guides, and Application Support runbooks, and maintain audit readiness through CAB submissions in a regulated environment",
+      "Write technical solution designs, OpenAPI specs, onboarding guides, and Application Support runbooks, and maintain audit readiness through CAB submissions in a regulated environment, including resolving a production environment misconfigured against Stage Cosmos DB resources",
       "Automated Python data workflows (ETL, bulk loads with retry and dry-run modes) for syncing product health data into Cosmos DB",
     ]
   },
