@@ -31,6 +31,7 @@ export default function CaseStudyModal({ open, onClose }) {
     polb: "Personal Online Banking Enrollment Platform",
     dossier: "Dossier Studio Management & CRM",
     jobspawn: "JobSpawn",
+    sparechange: "SpareChange",
     hit: "VITALDash & HIT Microservices",
     chatbots: "AI/ML Chatbot Containerization",
     hotlist: "Hotlist Verification Services",
@@ -792,6 +793,94 @@ export default function CaseStudyModal({ open, onClose }) {
               {[
                 "Angular 22", "TypeScript", "Signals", "Zoneless", "Supabase", "PostgreSQL",
                 "Row-Level Security", "Supabase Storage", "Vitest", "Netlify",
+              ].map((t) => (
+                <span key={t} className="text-xs px-2 py-1 rounded-full bg-black/4 dark:bg-white/8 ring-1 ring-black/5 dark:ring-white/10">{t}</span>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* ===================== SPARECHANGE CASE STUDY ===================== */}
+        {open === "sparechange" && (
+          <>
+            <p className="mt-3 text-sm opacity-90">
+              <strong>Case Study</strong>
+              <br />
+              SpareChange started as The Financial Breakdown, a Python/Streamlit version of the spreadsheet
+              I used to pay off about $20,000 of debt. Streamlit made it work, but not feel friendly, so I
+              rebuilt it in Angular around one question: after everything, what's left over? The answer is
+              the headline, shown as a change jar that fills by category.
+            </p>
+
+            <div className="mt-5 rounded-xl p-4 ring-1 ring-black/5 dark:ring-white/10 bg-white/90 dark:bg-zinc-900/60">
+              <p className="text-xs mb-2 font-medium opacity-70">Architecture Overview</p>
+              <svg viewBox="0 0 1080 240" className="w-full max-w-5xl mx-auto" role="img" aria-label="SpareChange architecture: an Angular app on Netlify saves guest data to browser storage and signed-in data to Supabase Auth and PostgreSQL with row-level security. There is no custom server.">
+                <defs>
+                  <linearGradient id="sc1" x1="0" x2="1">
+                    <stop offset="0%" stopColor="#f6a56f" />
+                    <stop offset="100%" stopColor="#9b7bff" />
+                  </linearGradient>
+                </defs>
+                <rect x="30" y="60" width="330" height="110" rx="12" fill="url(#sc1)" opacity=".28" />
+                <text x="195" y="96" textAnchor="middle" className="fill-current text-[14px] font-medium">Angular 22 SPA</text>
+                <text x="195" y="118" textAnchor="middle" className="fill-current text-[12px] opacity-75">Signals · Zoneless · SVG charts</text>
+                <text x="195" y="138" textAnchor="middle" className="fill-current text-[11px] opacity-60">Budget and mortgage math client-side</text>
+                <text x="195" y="192" textAnchor="middle" className="fill-current text-[11px] opacity-60">hosted on Netlify</text>
+
+                <rect x="470" y="20" width="200" height="190" rx="18" fill="none" stroke="currentColor" strokeOpacity=".35" strokeDasharray="7 5" />
+                <text x="570" y="44" textAnchor="middle" className="fill-current text-[12px] font-medium">Guests</text>
+                <rect x="487" y="70" width="165" height="90" rx="10" fill="url(#sc1)" opacity=".22" />
+                <text x="570" y="108" textAnchor="middle" className="fill-current text-[13px] font-medium">localStorage</text>
+                <text x="570" y="128" textAnchor="middle" className="fill-current text-[11px] opacity-75">This device only</text>
+
+                <rect x="700" y="20" width="350" height="190" rx="18" fill="none" stroke="currentColor" strokeOpacity=".35" strokeDasharray="7 5" />
+                <text x="875" y="44" textAnchor="middle" className="fill-current text-[12px] font-medium">Supabase (signed in)</text>
+                {[
+                  ["Auth", "Accounts · sessions", 712],
+                  ["PostgreSQL", "Row-level security", 878],
+                ].map(([t, s, x]) => (
+                  <g key={t}>
+                    <rect x={x} y="70" width="160" height="90" rx="10" fill="url(#sc1)" opacity=".22" />
+                    <text x={x + 80} y="108" textAnchor="middle" className="fill-current text-[13px] font-medium">{t}</text>
+                    <text x={x + 80} y="128" textAnchor="middle" className="fill-current text-[11px] opacity-75">{s}</text>
+                  </g>
+                ))}
+                <line x1="360" y1="115" x2="470" y2="115" stroke="currentColor" strokeWidth="2" />
+                <text x="415" y="105" textAnchor="middle" className="fill-current text-[10px] opacity-70">autosave</text>
+                <line x1="670" y1="115" x2="700" y2="115" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3" />
+                <text x="685" y="232" textAnchor="middle" className="fill-current text-[10px] opacity-60">moves to account on login</text>
+              </svg>
+            </div>
+
+            <div className="mt-5 grid md:grid-cols-2 gap-4 text-sm">
+              <div>
+                <p className="font-semibold">Key decisions</p>
+                <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <li>Kept the original saved-data format, so existing users' budgets load with no migration</li>
+                  <li>Ported the math from Python and checked it against the original across hundreds of debt and mortgage cases, including Python's banker's rounding</li>
+                  <li>No custom backend: Supabase Auth plus row-level security keeps each budget private</li>
+                  <li>Autosave instead of a Save button, with guest data that follows you into a new account</li>
+                  <li>Charts hand-built in SVG so the jar, donut, and gauges animate exactly as designed</li>
+                  <li>Unit tests with Vitest around the calculations and autosave behavior</li>
+                </ul>
+              </div>
+              <div>
+                <p className="font-semibold">What it does</p>
+                <ul className="list-disc ml-5 mt-1 space-y-1">
+                  <li>Color-coded budget for income, bills, essentials, fun, saving, investing, and debt</li>
+                  <li>Spare change per month, week, and day, plus a safe-to-spend figure</li>
+                  <li>50/30/20 check, emergency minimum, and safety net months</li>
+                  <li>Debt payoff dates and interest, flagging payments that don't cover interest</li>
+                  <li>Net worth and a mortgage payoff calculator with extra payment scenarios</li>
+                  <li>Encouraging feedback as you build the budget</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[
+                "Angular 22", "TypeScript", "Signals", "Zoneless", "Supabase", "PostgreSQL",
+                "Row-Level Security", "SVG", "Vitest", "Netlify",
               ].map((t) => (
                 <span key={t} className="text-xs px-2 py-1 rounded-full bg-black/4 dark:bg-white/8 ring-1 ring-black/5 dark:ring-white/10">{t}</span>
               ))}

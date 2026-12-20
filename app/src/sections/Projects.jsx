@@ -15,7 +15,7 @@ import { PROJECTS } from "@/data/projects";
 const FILTERS = ["All", "Full-Stack", "Backend & Cloud", "Frontend", "Python & Data", "Mobile"];
 
 // Projects with a case study in CaseStudyModal
-const CASE_STUDY_IDS = new Set(["polb", "dossier", "mire", "hotlist", "hit", "jobspawn", "chatbots"]);
+const CASE_STUDY_IDS = new Set(["polb", "dossier", "mire", "hotlist", "hit", "jobspawn", "sparechange", "chatbots"]);
 
 export default function Projects({ onOpenCaseStudy }) {
   const [filter, setFilter] = useState("All");

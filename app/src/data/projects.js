@@ -155,6 +155,41 @@ export const PROJECTS = [
     ]
   },
   {
+    id: "sparechange",
+    categories: ["Frontend", "Full-Stack"],
+    title: "SpareChange",
+    org: "Personal Project",
+    summary:
+      "A friendly everyday budget that answers one question: what's left over? I rebuilt it in Angular from my original Python/Streamlit app, The Financial Breakdown. Enter income, bills, spending, saving, and debt, and an animated change jar fills by category to show your spare change, with a dashboard, debt payoff estimates, net worth, and a mortgage payoff calculator. It saves automatically, in the browser for guests or to your account once you log in.",
+    href: "https://sparechangeapp.netlify.app/",
+    code: "https://github.com/caiteesmith/spare-change",
+    tags: [
+      "Angular",
+      "TypeScript",
+      "Signals",
+      "Supabase",
+      "PostgreSQL",
+      "Row-Level Security",
+      "SVG",
+      "Vitest",
+      "Netlify",
+      "UX/UI",
+      "Product Design",
+      "Personal Finance"
+    ],
+    img: "images/projects/sparechange.webp",
+    impact: [
+      "Rewrote a Python/Streamlit app in Angular 22 with standalone components, signals, and zoneless change detection",
+      "Ported the finance and amortization math and verified it against the Python version, matching to the cent",
+      "Animated change jar, donut, gauge, and bar charts hand-built in SVG with no charting library",
+      "Autosave with a debounced save, retry on failure, and guest data that moves into a new account on login",
+      "Encouraging microinteractions as each part of the budget is filled in",
+      "Debt payoff estimates, a 50/30/20 check, an emergency minimum, and net worth in one overview",
+      "Mortgage payoff calculator with amortization, PMI drop-off, and extra payment scenarios",
+      "Supabase Auth with Row-Level Security; reads the same saved data as the original app, so no migration"
+    ]
+  },
+  {
     id: "hit",
     categories: ["Backend & Cloud"],
     title: "VITALDash & HIT Microservices",
@@ -344,37 +379,6 @@ export const PROJECTS = [
       "Shipped 3 production releases to a global customer base",
       "Improved UX consistency and accessibility across every calculator",
       "Built a companion in-app feedback form for user reports"
-    ]
-  },
-  {
-    id: "financial-breakdown",
-    categories: ["Python & Data"],
-    title: "The Financial Breakdown",
-    org: "Personal Project",
-    summary:
-      "A set of spreadsheet-style personal finance tools built with Python, Streamlit, and a Supabase backend to organize income, expenses, debt, and housing so the numbers make sense before decisions are made.",
-    href: "https://the-financial-breakdown.streamlit.app/",
-    code: "https://github.com/caiteesmith/the-financial-breakdown",
-    tags: [
-      "Python",
-      "Streamlit",
-      "Supabase",
-      "PostgreSQL",
-      "Product Design",
-      "UX/UI",
-      "Pandas",
-      "Financial Modeling",
-      "Data Visualization",
-      "Personal Finance"
-    ],
-    img: "images/projects/personal-finance-dashboard.png",
-    impact: [
-      "Built a spreadsheet-style cash flow tool to itemize personal finances",
-      "Designed an at-a-glance summary highlighting the most important financial signals",
-      "Implemented an emergency minimum to model survival-level monthly spending",
-      "Designed a mortgage payoff calculator to see amortization and early payoff timelines",
-      "Enabled exportable snapshots and CSV outputs for portability and offline analysis",
-      "Added Supabase authentication and a user-backed database so users can save data"
     ]
   },
   {
