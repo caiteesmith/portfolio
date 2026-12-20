@@ -11,7 +11,6 @@ This repository contains the source code for my personal portfolio website. The 
 - **React 19**
 - **Vite**
 - **Tailwind CSS**
-- **Framer Motion**
 - **Netlify**
 
 ## Key Features
